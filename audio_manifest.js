@@ -1,4 +1,4 @@
-const audioManifest = {
+window.AUDIO_MANIFEST = {
   "7じにおきます。": "audio/a001.mp3",
   "Apa kabar?": "audio/a002.mp3",
   "Berapa umurmu?": "audio/a003.mp3",
