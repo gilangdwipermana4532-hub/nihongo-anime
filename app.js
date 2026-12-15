@@ -14,7 +14,9 @@ const defaultState = () => ({
   quizCorrect: 0,
   quizTotal: 0,
   history: [],          // {date, text, xp}
-  srs: {}               // key: vocabKey => {box, due}
+  srs: {},             // key: vocabKey => {box, due}
+  levelCur: 1,          // current level in Tebak Level game (1-100)
+  levelBest: 0         // highest level reached
 });
 
 let state = loadState();
@@ -165,7 +167,7 @@ function accuracy() {
 function levelFromXp(xp) { return Math.floor(xp / 100) + 1; }
 
 // ===== NAV =====
-const pages = ['home','kana','kosakata','flashcard','kuis','kanji','grammar','listening','game','kamus','progres'];
+const pages = ['home','kana','kosakata','flashcard','kuis','kanji','grammar','listening','game','level','kamus','progres'];
 const pageTitles = {
   home: ['Beranda', 'Belajar bahasa Jepang dengan cara yang seru dan imut ✨'],
   kana: ['Kana', 'Hafal Hiragana dan Katakana langkah demi langkah.'],
@@ -176,6 +178,7 @@ const pageTitles = {
   grammar: ['Tata Bahasa', 'Partikel dan pola kalimat dasar untuk pemula.'],
   listening: ['Listening', 'Latih telinga dengan audio bahasa Jepang.'],
   game: ['Mini Game', 'Belajar sambil main, biar nggak bosan.'],
+  level: ['Tebak Level 1-100', 'Tantangan tebak campuran hiragana, katakana & kosakata.'],
   kamus: ['Kamus Mini', 'Cari cepat kata yang ingin kamu pelajari.'],
   progres: ['Progres Belajar', 'Lihat perkembangan dan target harianmu.']
 };
@@ -195,6 +198,7 @@ function showPage(name) {
   document.querySelector('.sidebar').classList.remove('open');
   window.scrollTo({top:0, behavior:'smooth'});
   // render page-specific
+  if (name === 'home') renderLearningMap();
   if (name === 'progres') renderProgress();
   if (name === 'kana') renderKana();
   if (name === 'kosakata') renderVocab();
@@ -202,6 +206,8 @@ function showPage(name) {
   if (name === 'kanji') renderKanjiList();
   if (name === 'grammar') renderGrammar();
   if (name === 'listening') renderListening();
+  if (name === 'game') renderGame();
+  if (name === 'level') renderLevelGame();
   if (name === 'kamus') renderDict();
 }
 
@@ -1042,7 +1048,155 @@ function setupGame() {
   });
 }
 
-// ===== DICTIONARY =====
+// ===== LEVEL GAME (TEBAK LEVEL 1-100) =====
+const KOTOBA_ALL = (function(){
+  const arr = [];
+  Object.keys(VOCAB).forEach(topic => VOCAB[topic].forEach(v => arr.push({jp:v.jp, romaji:v.romaji, id:v.id})));
+  return arr;
+})();
+
+let levelQ = null; // current generated question
+
+function levelTypePool(n){
+  if (n <= 20)  return ['hira'];
+  if (n <= 40)  return ['kata'];
+  if (n <= 70)  return ['kata','koto'];
+  return ['hira','kata','koto'];
+}
+
+function genLevelQuestion(){
+  const types = levelTypePool(state.levelCur);
+  const type = types[Math.floor(Math.random()*types.length)];
+  if (type === 'hira') {
+    const [c, ro, ex] = HIRAGANA[Math.floor(Math.random()*HIRAGANA.length)];
+    const wrong = shuffle(HIRAGANA.map(x=>x[1]).filter(r=>r!==ro)).slice(0,3);
+    levelQ = {display:c, sub:ex, prompt:'Apa bunyi huruf hiragana ini?', correct:ro, options:shuffle([ro, ...wrong]), type};
+  } else if (type === 'kata') {
+    const [c, ro, ex] = KATAKANA[Math.floor(Math.random()*KATAKANA.length)];
+    const wrong = shuffle(KATAKANA.map(x=>x[1]).filter(r=>r!==ro)).slice(0,3);
+    levelQ = {display:c, sub:ex, prompt:'Apa bunyi huruf katakana ini?', correct:ro, options:shuffle([ro, ...wrong]), type};
+  } else {
+    const k = KOTOBA_ALL[Math.floor(Math.random()*KOTOBA_ALL.length)];
+    const wrong = shuffle(KOTOBA_ALL.map(x=>x.id).filter(x=>x!==k.id)).slice(0,3);
+    levelQ = {display:k.jp, sub:k.romaji, prompt:'Apa arti kata ini?', correct:k.id, options:shuffle([k.id, ...wrong]), type};
+  }
+}
+
+function renderLevelGame(){
+  state.levelCur = Math.max(1, Math.min(100, state.levelCur || 1));
+  const wrap = $('levelArea');
+  if (!levelQ) genLevelQuestion();
+  const q = levelQ;
+  const stage = state.levelCur <= 20 ? 'Hiragana' : state.levelCur <= 40 ? 'Katakana' : state.levelCur <= 70 ? 'Katakana + Kosakata' : 'Campuran Total';
+  const pct = Math.round(((state.levelCur-1)/99)*100);
+  wrap.innerHTML = `
+    <div class="level-hud">
+      <div class="level-hud-item"><span class="l-hud-label">Level</span><span class="l-hud-val">${state.levelCur}<em>/100</em></span></div>
+      <div class="level-hud-item"><span class="l-hud-label">Tahap</span><span class="l-hud-val">${stage}</span></div>
+      <div class="level-hud-item"><span class="l-hud-label">Rekor</span><span class="l-hud-val">${state.levelBest || 0}</span></div>
+    </div>
+    <div class="level-progress"><div class="level-progress-fill" style="width:${pct}%"></div></div>
+    <p class="level-prompt">${q.prompt}</p>
+    <div class="level-display" id="levelDisplay">${q.display}</div>
+    <div class="level-sub" id="levelSub">${q.sub || ''}</div>
+    <div class="level-options" id="levelOptions">
+      ${q.options.map((o,i)=>`<button class="level-opt" data-opt="${i}">${o}</button>`).join('')}
+    </div>
+    <div class="gq-feedback" id="levelFeedback" style="margin-top:14px;text-align:center"></div>`;
+  document.querySelectorAll('#levelOptions .level-opt').forEach(btn => {
+    btn.addEventListener('click', () => answerLevel(parseInt(btn.dataset.opt,10)));
+  });
+  if (q.type !== 'koto') speakJa(q.display); else speakJa(q.display.slice(0,8));
+}
+
+function answerLevel(idx){
+  const q = levelQ;
+  const chosen = q.options[idx];
+  const fb = $('levelFeedback');
+  const btns = document.querySelectorAll('#levelOptions .level-opt');
+  if (chosen === q.correct) {
+    btns[idx].classList.add('ok');
+    fb.className = 'gq-feedback ok';
+    fb.textContent = state.levelCur >= 100 ? '🏆 SEMPURNA! Level 100 selesai!' : '✅ Benar! Naik ke level berikutnya';
+    addXp(5, 'Tebak level ' + state.levelCur + ' benar');
+    state.quizCorrect++; state.quizTotal++;
+    if (state.levelCur < 100) {
+      state.levelCur++;
+      state.levelBest = Math.max(state.levelBest, state.levelCur);
+    }
+    saveState(); renderStats();
+    setTimeout(() => {
+      levelQ = null;
+      if (state.levelCur > 100) state.levelCur = 100;
+      renderLevelGame();
+    }, 900);
+  } else {
+    btns[idx].classList.add('ng');
+    btns.forEach(b => { if (q.options[parseInt(b.dataset.opt,10)] === q.correct) b.classList.add('ok'); });
+    fb.className = 'gq-feedback ng';
+    fb.innerHTML = '❌ Belum! Jawabannya: <strong>' + q.correct + '</strong>. <button class="btn-small" id="levelRetry" style="margin-left:8px">Coba lagi</button>';
+    state.quizTotal++;
+    saveState();
+    $('levelRetry').addEventListener('click', () => { levelQ = null; renderLevelGame(); });
+  }
+}
+
+function setupLevelGame(){
+  // no static elements; all rendered dynamically
+}
+
+// ===== LEARNING MAP (PETA BELAJAR) =====
+const LEARN_STEPS = [
+  {n:1, ico:'あ', name:'Hiragana', page:'kana', desc:'Fondasi paling awal: 46 huruf baca pertama. Tanpa ini, hal lain nggak bisa dimulai.'},
+  {n:2, ico:'カ', name:'Katakana', page:'kana', desc:'Huruf kedua untuk kata serapan asing (kopi, TV, robot). Pelajari setelah hiragana lancar.'},
+  {n:3, ico:'📚', name:'Kosakata Dasar', page:'kosakata', desc:'Kata per topik: salam, angka, hari, keluarga, makanan. Mulai dari topik paling sering dipakai.'},
+  {n:4, ico:'📖', name:'Tata Bahasa Dasar', page:'grammar', desc:'Partikel (wa, ga, wo) dan pola kalimat sederhana biar bisa menyusun kalimat sendiri.'},
+  {n:5, ico:'🃏', name:'Flashcard SRS', page:'flashcard', desc:'Ulangi materi yang belum hafal dengan kartu pintar. Lakukan 10-15 menit tiap hari.'},
+  {n:6, ico:'🎧', name:'Listening', page:'listening', desc:'Latih telinga: dengar audio Jepang lalu pilih artinya. Kombinasi dengan kuis.'},
+  {n:7, ico:'漢', name:'Kanji N5', page:'kanji', desc:'Kanji dasar paling sering muncul. Kenali bentuk + arti + cara bacanya.'},
+  {n:8, ico:'🎮', name:'Mini Game', page:'game', desc:'Susun kalimat & speed quiz. Cara menyegarkan ulang materi tanpa terasa belajar.'},
+  {n:9, ico:'🏆', name:'Tebak Level 1-100', page:'level', desc:'Tantangan akhir: tebak campuran hiragana, katakana & kosakata sampai level 100!'}
+];
+
+function stepDone(s){
+  switch(s.page){
+    case 'kana':
+      // step1 hiragana: all hiragana learned; step2 katakana: all katakana learned
+      const key = s.n === 1 ? 'hiragana' : 'katakana';
+      const data = key === 'hiragana' ? HIRAGANA : KATAKANA;
+      return data.every(([c]) => state.learnedKana[(key==='hiragana'?'hira':'kata')+'-'+c]);
+    case 'kosakata': return totalVocabLearned() >= 30;
+    case 'grammar': return state.quizCorrect >= 10;
+    case 'flashcard': return totalVocabLearned() >= 15;
+    case 'listening': return state.quizTotal >= 15;
+    case 'kanji': return totalKanjiKnown() >= 10;
+    case 'game': return state.quizTotal >= 30;
+    case 'level': return (state.levelBest || 0) >= 50;
+    default: return false;
+  }
+}
+
+function renderLearningMap(){
+  const wrap = $('learnMap');
+  if (!wrap) return;
+  const firstOpen = LEARN_STEPS.findIndex(s => !stepDone(s));
+  wrap.innerHTML = LEARN_STEPS.map(s => {
+    const done = stepDone(s);
+    const isNext = s.n === (firstOpen === -1 ? 99 : firstOpen + 1);
+    return `
+    <div class="map-step ${done?'map-done':''} ${isNext?'map-next':''}" data-goto="${s.page}">
+      <div class="map-num">${done ? '✓' : s.n}</div>
+      <div class="map-body">
+        <div class="map-title"><span class="map-ico">${s.ico}</span> ${s.name} ${isNext && !done ? '<span class="map-next-tag">← mulai dari sini</span>' : ''}</div>
+        <p>${s.desc}</p>
+      </div>
+      <div class="map-go">${done ? 'Lanjut' : 'Mulai'}</div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('#learnMap .map-step').forEach(el => {
+    el.addEventListener('click', () => showPage(el.dataset.goto));
+  });
+}
 function buildDictIndex() {
   const idx = [];
   Object.keys(VOCAB).forEach(topic => {
@@ -1167,6 +1321,7 @@ function init() {
   setupGrammar();
   setupListening();
   setupGame();
+  setupLevelGame();
   setupDict();
   setupProgress();
 
@@ -1178,6 +1333,7 @@ function init() {
   renderGrammar();
   renderListening();
   renderGame();
+  renderLevelGame();
   renderDict();
   renderProgress();
 
