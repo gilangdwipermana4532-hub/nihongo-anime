@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nihongo Anime — Belajar Bahasa Jepang</title>
+  <meta name="description" content="Belajar bahasa Jepang dengan tema anime: hiragana, katakana, kosakata, kanji, grammar, kuis, dan mini game." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Mochiy+Pop+One&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sakura petals -->
+  <div class="sakura-layer" id="sakuraLayer" aria-hidden="true"></div>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🌸</div>
+        <div>
+          <span class="brand-title">Nihongo</span>
+          <span class="brand-sub">Anime Learn</span>
+        </div>
+      </div>
+
+      <div class="mascot-card">
+        <div class="mascot-avatar" aria-hidden="true">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hairG" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#ffb3d1"/>
+                <stop offset="100%" stop-color="#ff7eb3"/>
+              </linearGradient>
+              <linearGradient id="skinG" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#fff3e8"/>
+                <stop offset="100%" stop-color="#ffdccc"/>
+              </linearGradient>
+            </defs>
+            <!-- hair back -->
+            <ellipse cx="60" cy="58" rx="38" ry="42" fill="url(#hairG)"/>
+            <!-- face -->
+            <ellipse cx="60" cy="62" rx="28" ry="30" fill="url(#skinG)"/>
+            <!-- bangs -->
+            <path d="M32 52 C35 30, 85 30, 88 52 C84 46, 76 44, 70 50 C66 42, 54 42, 50 50 C44 44, 36 46, 32 52 Z" fill="url(#hairG)"/>
+            <!-- side hair -->
+            <path d="M30 55 C24 70, 26 90, 34 100" stroke="#ff8fbc" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M90 55 C96 70, 94 90, 86 100" stroke="#ff8fbc" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <!-- eyes -->
+            <ellipse cx="50" cy="66" rx="4.5" ry="5.5" fill="#5a3d5c"/>
+            <ellipse cx="70" cy="66" rx="4.5" ry="5.5" fill="#5a3d5c"/>
+            <circle cx="51.5" cy="64" r="1.8" fill="white"/>
+            <circle cx="71.5" cy="64" r="1.8" fill="white"/>
+            <!-- blush -->
+            <ellipse cx="42" cy="74" rx="5" ry="3" fill="#ffb3c7" opacity="0.7"/>
+            <ellipse cx="78" cy="74" rx="5" ry="3" fill="#ffb3c7" opacity="0.7"/>
+            <!-- mouth -->
+            <path d="M55 80 Q60 85 65 80" stroke="#d46a8a" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- ahoge -->
+            <path d="M60 18 Q70 10 66 24" stroke="#ff8fbc" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- flower -->
+            <g transform="translate(82,38)">
+              <circle r="4" fill="#fff" />
+              <circle cx="0" cy="-5" r="3.5" fill="#ffe0ec"/>
+              <circle cx="4.5" cy="-1.5" r="3.5" fill="#ffe0ec"/>
+              <circle cx="2.8" cy="4" r="3.5" fill="#ffe0ec"/>
+              <circle cx="-2.8" cy="4" r="3.5" fill="#ffe0ec"/>
+              <circle cx="-4.5" cy="-1.5" r="3.5" fill="#ffe0ec"/>
+              <circle r="2" fill="#ffcf5c"/>
+            </g>
+          </svg>
+        </div>
+        <div class="mascot-bubble">
+          <p id="mascotText">がんばろう！</p>
+          <span>Yuk belajar bareng!</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="mainNav">
+        <button class="nav-item active" data-page="home"><span class="nav-ico">🏠</span><span>Beranda</span></button>
+        <button class="nav-item" data-page="kana"><span class="nav-ico">あ</span><span>Kana</span></button>
+        <button class="nav-item" data-page="kosakata"><span class="nav-ico">📚</span><span>Kosakata</span></button>
+        <button class="nav-item" data-page="flashcard"><span class="nav-ico">🃏</span><span>Flashcard</span></button>
+        <button class="nav-item" data-page="kuis"><span class="nav-ico">✏️</span><span>Kuis & Latihan</span></button>
+        <button class="nav-item" data-page="kanji"><span class="nav-ico">漢</span><span>Kanji N5</span></button>
+        <button class="nav-item" data-page="grammar"><span class="nav-ico">📖</span><span>Grammar</span></button>
+        <button class="nav-item" data-page="listening"><span class="nav-ico">🎧</span><span>Listening</span></button>
+        <button class="nav-item" data-page="game"><span class="nav-ico">🎮</span><span>Mini Game</span></button>
+        <button class="nav-item" data-page="kamus"><span class="nav-ico">🔍</span><span>Kamus Mini</span></button>
+        <button class="nav-item" data-page="progres"><span class="nav-ico">📈</span><span>Progres</span></button>
+      </nav>
+
+      <div class="streak-box">
+        <div class="streak-top">
+          <span>🔥 Streak</span>
+          <strong id="streakCount">0</strong>
+        </div>
+        <p>hari berturut-turut</p>
+        <div class="xp-bar">
+          <div class="xp-fill" id="dailyXpFill" style="width:0%"></div>
+        </div>
+        <p class="streak-sub">Target: <span id="dailyTargetLabel">20</span> XP · hari ini <span id="dailyXpText">0</span> / <span id="dailyXpTarget">20</span> XP</p>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenuBtn" aria-label="Menu">☰</button>
+        <div class="topbar-left">
+          <h1 id="pageTitle">Beranda</h1>
+          <p id="pageSubtitle">Belajar bahasa Jepang dengan cara yang seru dan imut ✨</p>
+        </div>
+        <div class="topbar-right">
+          <div class="pill xp-pill" title="Total XP">
+            <span class="pill-icon">⭐</span>
+            <span id="totalXp">0</span> XP
+          </div>
+          <div class="pill" title="Level">
+            LV <span id="levelNum">1</span>
+          </div>
+          <button class="pill btn-pill" id="soundToggle" title="Toggle suara">🔊</button>
+        </div>
+      </header>
+
+      <!-- HOME -->
+      <section class="page active" id="page-home">
+        <div class="hero-banner">
+          <div class="hero-text">
+            <span class="hero-tag">🌸 Anime Learning Mode</span>
+            <h2>Belajar Jepang jadi<br><span class="pink">lebih seru!</span></h2>
+            <p>Mulai dari Hiragana, Kosakata, sampai Kanji dasar N5. Kumpulkan XP, jaga streak, dan latihan tiap hari bareng suasana anime yang imut.</p>
+            <div class="hero-actions">
+              <button class="btn-primary" id="startLearningBtn" data-goto="kana">Mulai Belajar</button>
+              <button class="btn-ghost" data-goto="flashcard">Coba Flashcard</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-float-card card-a">あ</div>
+            <div class="hero-float-card card-b">カ</div>
+            <div class="hero-float-card card-c">日</div>
+            <div class="hero-sakura">🌸</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">あ</div>
+            <div>
+              <p class="stat-label">Kana dipelajari</p>
+              <p class="stat-value" id="statKana">0 / 46</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <div>
+              <p class="stat-label">Kosakata dikuasai</p>
+              <p class="stat-value" id="statWords">0</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">漢</div>
+            <div>
+              <p class="stat-label">Kanji dikenal</p>
+              <p class="stat-value" id="statKanji">0</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🎯</div>
+            <div>
+              <p class="stat-label">Akurasi kuis</p>
+              <p class="stat-value" id="statAcc">0%</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-title">Pilih Mode Belajar</h3>
+        <div class="feature-grid">
+          <button class="feature-card" data-goto="kana">
+            <div class="fc-icon">あ</div>
+            <h4>Kana</h4>
+            <p>Hiragana & Katakana lengkap dengan audio dan tanda hafal.</p>
+          </button>
+          <button class="feature-card" data-goto="kosakata">
+            <div class="fc-icon">📚</div>
+            <h4>Kosakata</h4>
+            <p>Kata per topik: salam, angka, hari, keluarga, sekolah, makanan.</p>
+          </button>
+          <button class="feature-card" data-goto="flashcard">
+            <div class="fc-icon">🃏</div>
+            <h4>Flashcard SRS</h4>
+            <p>Kartu ingatan pintar yang mengulang kata yang belum hafal.</p>
+          </button>
+          <button class="feature-card" data-goto="kuis">
+            <div class="fc-icon">✏️</div>
+            <h4>Kuis</h4>
+            <p>Pilihan ganda, ketik jawaban, dan cocokkan kata.</p>
+          </button>
+          <button class="feature-card" data-goto="kanji">
+            <div class="fc-icon">漢</div>
+            <h4>Kanji N5</h4>
+            <p>Kanji dasar dengan arti, cara baca, dan contoh kata.</p>
+          </button>
+          <button class="feature-card" data-goto="grammar">
+            <div class="fc-icon">📖</div>
+            <h4>Grammar</h4>
+            <p>Partikel & pola kalimat dasar + latihan cepat.</p>
+          </button>
+          <button class="feature-card" data-goto="listening">
+            <div class="fc-icon">🎧</div>
+            <h4>Listening</h4>
+            <p>Dengar kalimat Jepang lalu pilih artinya.</p>
+          </button>
+          <button class="feature-card" data-goto="game">
+            <div class="fc-icon">🎮</div>
+            <h4>Mini Game</h4>
+            <p>Susun kalimat dan speed quiz biar belajar nggak bosan.</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- KANA -->
+      <section class="page" id="page-kana">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Tabel <span id="kanaModeLabel">Hiragana</span></h3>
+              <p>Klik huruf untuk lihat detail, dengar bunyi, dan tandai sudah hafal.</p>
+            </div>
+            <div class="tab-group">
+              <button class="tab-btn active" id="tabHiragana">Hiragana</button>
+              <button class="tab-btn" id="tabKatakana">Katakana</button>
+            </div>
+          </div>
+
+          <div class="kana-info">
+            <div class="kana-big" id="kanaBig">あ</div>
+            <div class="kana-detail">
+              <p class="kana-romaji" id="kanaRomaji">a</p>
+              <p class="kana-example" id="kanaExample">あい (ai) = cinta</p>
+              <div class="kana-actions">
+                <button class="btn-small" id="playKanaAudio">🔊 Dengarkan</button>
+                <button class="btn-small btn-mark" id="markKanaLearned">Tandai sudah hafal</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kana-grid" id="kanaGrid"></div>
+          <p class="muted-note">Tips: Hiragana untuk kata asli Jepang, Katakana untuk kata serapan (mis. コーヒー = kopi).</p>
+        </div>
+      </section>
+
+      <!-- KOSAKATA -->
+      <section class="page" id="page-kosakata">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Kosakata — <span id="vocabTopicLabel">Salam</span></h3>
+              <p>Pilih topik, dengarkan pelafalan, lalu tandai kata yang sudah hafal.</p>
+            </div>
+            <div class="panel-actions">
+              <select id="vocabTopic" class="select">
+                <option value="salam">Salam</option>
+                <option value="angka">Angka</option>
+                <option value="hari">Hari</option>
+                <option value="keluarga">Keluarga</option>
+                <option value="sekolah">Sekolah</option>
+                <option value="makanan">Makanan</option>
+              </select>
+            </div>
+          </div>
+          <div class="vocab-list" id="vocabList"></div>
+        </div>
+      </section>
+
+      <!-- FLASHCARD -->
+      <section class="page" id="page-flashcard">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Flashcard SRS Anime</h3>
+              <p>Kartu hafalan dengan maskot Renako. Klik kartu untuk melihat arti.</p>
+            </div>
+            <div class="panel-actions">
+              <select id="fcDirection" class="select">
+                <option value="jp-id">Jepang → Indonesia</option>
+                <option value="id-jp">Indonesia → Jepang</option>
+              </select>
+              <button class="btn-small" id="fcShuffle">Acak</button>
+            </div>
+          </div>
+
+          <div class="fc-area">
+            <div class="fc-card-wrap" id="fcCardArea">
+              <!-- injected by JS -->
+            </div>
+            <div class="fc-controls">
+              <button class="btn-rate bad" id="fcBad">Ulangi</button>
+              <button class="btn-rate good" id="fcGood">Ingat</button>
+              <button class="btn-rate easy" id="fcEasy">Mudah</button>
+            </div>
+            <div class="fc-meta">
+              <span id="fcCounter">0 / 0</span>
+              <button class="btn-small" id="fcSpeak">🔊 Dengar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KUIS -->
+      <section class="page" id="page-kuis">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Kuis & Latihan</h3>
+              <p>Uji hafalanmu. Jawaban benar dapat XP!</p>
+            </div>
+            <div class="panel-actions">
+              <div class="tab-group">
+                <button class="tab-btn active" data-quizmode="multiple">Pilihan Ganda</button>
+                <button class="tab-btn" data-quizmode="type">Ketik Jawaban</button>
+                <button class="tab-btn" data-quizmode="match">Cocokkan</button>
+              </div>
+            </div>
+          </div>
+          <div id="quizArea" class="quiz-area"></div>
+        </div>
+      </section>
+
+      <!-- KANJI -->
+      <section class="page" id="page-kanji">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Kanji Dasar N5</h3>
+              <p>Kanji yang paling sering muncul untuk pemula. Klik untuk detail.</p>
+            </div>
+          </div>
+          <div class="kanji-layout">
+            <div class="kanji-list" id="kanjiList"></div>
+            <div class="kanji-detail" id="kanjiDetail">
+              <div class="kanji-big" id="kanjiBig">日</div>
+              <p class="kanji-meaning" id="kanjiMeaning">hari / matahari</p>
+              <div class="kanji-readings">
+                <div class="reading-box"><span class="rlabel">On-yomi</span><span id="kanjiOn">ニチ、ジツ</span></div>
+                <div class="reading-box"><span class="rlabel">Kun-yomi</span><span id="kanjiKun">ひ、か</span></div>
+              </div>
+              <div class="kanji-example">
+                <span class="rlabel">Contoh kata</span>
+                <p id="kanjiWords">日本 (にほん) — Jepang<br>日曜日 (にちようび) — Minggu</p>
+              </div>
+              <div class="kanji-actions">
+                <button class="btn-small" id="playKanjiAudio">🔊 Dengarkan</button>
+                <button class="btn-small btn-mark" id="markKanjiKnown">Tandai sudah dikenal</button>
+              </div>
+              <div class="stroke-box">
+                <p class="rlabel">Urutan goresan (demo)</p>
+                <div class="stroke-grid" id="strokeGrid"></div>
+                <p class="muted-note">Tips: kanji ditulis dari kiri ke kanan, atas ke bawah.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRAMMAR -->
+      <section class="page" id="page-grammar">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Tata Bahasa Dasar</h3>
+              <p>Pola kalimat & partikel penting untuk pemula (N5).</p>
+            </div>
+          </div>
+          <div class="grammar-list" id="grammarList"></div>
+
+          <div class="grammar-quiz">
+            <h4>Latihan Cepat: Pilih Partikel yang Tepat</h4>
+            <p class="muted-note">Isi bagian kosong dengan partikel yang benar.</p>
+            <div id="grammarQuizBox">
+              <p class="gq-sentence" id="gqSentence"></p>
+              <div class="gq-options" id="gqOptions"></div>
+              <p class="gq-feedback" id="gqFeedback"></p>
+              <button class="btn-small" id="gqNext">Soal berikutnya</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LISTENING -->
+      <section class="page" id="page-listening">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Listening Practice</h3>
+              <p>Dengar audio bahasa Jepang, lalu pilih arti yang benar.</p>
+            </div>
+            <div class="panel-actions">
+              <div class="pill" style="padding:8px 14px">Skor: <strong id="listenScore">0</strong></div>
+              <button class="btn-small" id="listenPlay">🔊 Putar Audio</button>
+            </div>
+          </div>
+          <div class="listen-card">
+            <p class="listen-prompt">Apa arti kalimat ini?</p>
+            <div class="listen-jp" id="listenJp">???</div>
+            <p class="listen-romaji" id="listenRomaji">(tekan tombol Putar Audio)</p>
+            <div class="listen-options" id="listenOptions"></div>
+            <p class="gq-feedback" id="listenFeedback"></p>
+            <div class="listen-actions">
+              <button class="btn-small" id="listenNext">Soal berikutnya</button>
+              <button class="btn-small" id="listenReveal">Tampilkan teks</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME -->
+      <section class="page" id="page-game">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Mini Game</h3>
+              <p>Susun kalimat bahasa Jepang dengan urutan yang benar.</p>
+            </div>
+            <div class="panel-actions">
+              <div class="tab-group">
+                <button class="tab-btn active" data-gamemode="sentence">Susun Kalimat</button>
+                <button class="tab-btn" data-gamemode="speed">Speed Quiz</button>
+              </div>
+            </div>
+          </div>
+          <div id="gameArea" class="game-area"></div>
+        </div>
+      </section>
+
+      <!-- KAMUS -->
+      <section class="page" id="page-kamus">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Kamus Mini</h3>
+              <p>Cari kata Jepang, romaji, atau arti bahasa Indonesia.</p>
+            </div>
+            <div class="panel-actions">
+              <input type="text" id="dictSearch" class="input" placeholder="Cari... (contoh: neko, air, 食べる)" />
+            </div>
+          </div>
+          <div class="dict-results" id="dictResults"></div>
+        </div>
+      </section>
+
+      <!-- PROGRES -->
+      <section class="page" id="page-progres">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Progres Belajar</h3>
+              <p>Rekap perjalanan belajarmu. Data tersimpan di browser ini.</p>
+            </div>
+            <div class="panel-actions">
+              <button class="btn-small danger" id="resetProgress">Reset Progres</button>
+            </div>
+          </div>
+
+          <div class="progress-grid">
+            <div class="progress-card">
+              <h4>Ringkasan</h4>
+              <ul class="progress-list">
+                <li><span>Level</span><strong id="progLevel">1</strong></li>
+                <li><span>Total XP</span><strong id="progXp">0</strong></li>
+                <li><span>Streak</span><strong id="progStreak">0 hari</strong></li>
+                <li><span>Kana dipelajari</span><strong id="progKana">0</strong></li>
+                <li><span>Kosakata dikuasai</span><strong id="progVocab">0</strong></li>
+                <li><span>Kanji dikenal</span><strong id="progKanji">0</strong></li>
+                <li><span>Akurasi kuis</span><strong id="progQuiz">0%</strong></li>
+              </ul>
+            </div>
+            <div class="progress-card">
+              <h4>Target Harian</h4>
+              <p class="muted-note">Target XP per hari (default 20 XP).</p>
+              <div class="target-row">
+                <input type="number" id="progTarget" class="input" min="5" max="500" value="20" />
+                <button class="btn-small" id="saveTarget">Simpan</button>
+              </div>
+              <div class="daily-big">
+                <div class="daily-ring" id="dailyRing"><span id="dailyRingText">0%</span></div>
+                <div>
+                  <p class="daily-big-num"><span id="progDailyXp">0</span> / <span id="progDailyTarget">20</span> XP</p>
+                  <p class="muted-note" id="progDailyMsg">Ayo mulai belajar hari ini!</p>
+                </div>
+              </div>
+            </div>
+            <div class="progress-card">
+              <h4>Riwayat Aktivitas</h4>
+              <div class="history-list" id="historyList">
+                <p class="muted-note">Belum ada aktivitas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>🌸 Nihongo Anime — dibuat untuk belajar dengan santai dan konsisten.</p>
+        <p class="muted-note">Tip: belajar 10-15 menit tiap hari lebih efektif daripada lama tapi jarang.</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Sakura petals generator
+    (function(){
+      const layer = document.getElementById('sakuraLayer');
+      const count = 18;
+      for(let i=0;i<count;i++){
+        const p = document.createElement('span');
+        p.className = 'petal';
+        const size = 8 + Math.random()*10;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random()*100 + 'vw';
+        p.style.animationDuration = (10 + Math.random()*10) + 's';
+        p.style.animationDelay = (Math.random()*12) + 's';
+        p.style.opacity = (0.25 + Math.random()*0.45).toFixed(2);
+        layer.appendChild(p);
+      }
+    })();
+    // Sound toggle (simple: mute/unmute speechSynthesis by flag)
+    window.__nihongoSoundOn = true;
+    const btn = document.getElementById('soundToggle');
+    btn.addEventListener('click', () => {
+      window.__nihongoSoundOn = !window.__nihongoSoundOn;
+      btn.textContent = window.__nihongoSoundOn ? '🔊' : '🔇';
+      if(!window.__nihongoSoundOn && window.speechSynthesis) window.speechSynthesis.cancel();
+    });
+    // Wrap speakJa to respect toggle (app.js defines speakJa later; we patch after load)
+    window.addEventListener('load', () => {
+      if (typeof speakJa === 'function') {
+        const orig = speakJa;
+        window.speakJa = function(text){
+          if(!window.__nihongoSoundOn) return;
+          return orig(text);
+        };
+      }
+    });
+  </script>
+</body>
+</html>
