@@ -101,7 +101,7 @@ function shuffle(arr) {
   for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
   return a;
 }
-const RENAMEKO_FRONT = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+const RENAKO_FRONT = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
   <circle cx="60" cy="65" r="45" fill="#ffe4ee" stroke="#e85d96" stroke-width="3"/>
   <path d="M20 50 C 5 30, 5 70, 15 85" fill="none" stroke="#2b2131" stroke-width="8" stroke-linecap="round"/>
   <path d="M100 50 C 115 30, 115 70, 105 85" fill="none" stroke="#2b2131" stroke-width="8" stroke-linecap="round"/>
@@ -118,7 +118,7 @@ const RENAMEKO_FRONT = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000
   <polygon points="85,33 92,12 75,24" fill="#2b2131"/>
   <polygon points="87,29 90,16 79,23" fill="#e85d96"/>
 </svg>`;
-const RENAMEKO_BACK = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+const RENAKO_BACK = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
   <circle cx="60" cy="65" r="45" fill="#eef2ff" stroke="#6a55c8" stroke-width="3"/>
   <path d="M20 50 C 5 30, 5 70, 15 85" fill="none" stroke="#2b2131" stroke-width="8" stroke-linecap="round"/>
   <path d="M100 50 C 115 30, 115 70, 105 85" fill="none" stroke="#2b2131" stroke-width="8" stroke-linecap="round"/>
