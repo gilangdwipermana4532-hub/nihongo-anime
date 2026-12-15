@@ -133,15 +133,30 @@ const RENAKO_BACK = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/sv
   <path d="M52 72 Q 60 82 68 72" fill="none" stroke="#2b2131" stroke-width="3" stroke-linecap="round"/>
   <text x="52" y="28" font-size="20" fill="#ffcc00">⭐</text>
 </svg>`;
-let audioManifest = null;
-fetch('audio_manifest.json').then(r=>r.json()).then(m=> audioManifest = m).catch(e=>console.log('Audio manifest not loaded'));
+let audioManifest = typeof window.audioManifest !== 'undefined' ? window.audioManifest : (typeof audioManifest !== 'undefined' ? audioManifest : null);
+if (!audioManifest) {
+  fetch('audio_manifest.json').then(r=>r.json()).then(m=> audioManifest = m).catch(e=>console.log('Audio manifest not loaded'));
+}
 
 function speakJa(text) {
   if (window.__nihongoSoundOn === false) return;
-  if (audioManifest && audioManifest[text]) {
-    const a = new Audio(audioManifest[text]);
+  if (!audioManifest && typeof window.audioManifest !== 'undefined') {
+    audioManifest = window.audioManifest;
+  }
+  let path = audioManifest ? audioManifest[text] : null;
+  if (!path && audioManifest) {
+    const clean = String(text || '').trim();
+    for (let k in audioManifest) {
+      if (k.trim() === clean || k.includes(clean) || clean.includes(k)) {
+        path = audioManifest[k];
+        break;
+      }
+    }
+  }
+  if (path) {
+    const a = new Audio(path);
     a.play().catch(err => {
-      console.log('Audio play error, fallback to TTS', err);
+      console.log('Audio play error', err);
       fallbackTTS(text);
     });
     return;
