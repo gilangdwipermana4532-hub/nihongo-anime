@@ -133,22 +133,32 @@ const RENAKO_BACK = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/sv
   <path d="M52 72 Q 60 82 68 72" fill="none" stroke="#2b2131" stroke-width="3" stroke-linecap="round"/>
   <text x="52" y="28" font-size="20" fill="#ffcc00">⭐</text>
 </svg>`;
+let audioManifest = null;
+fetch('audio_manifest.json').then(r=>r.json()).then(m=> audioManifest = m).catch(e=>console.log('Audio manifest not loaded'));
+
 function speakJa(text) {
   if (window.__nihongoSoundOn === false) return;
-  if (!('speechSynthesis' in window)) { toast('Browser tidak mendukung audio TTS.'); return; }
+  if (audioManifest && audioManifest[text]) {
+    const a = new Audio(audioManifest[text]);
+    a.play().catch(err => {
+      console.log('Audio play error, fallback to TTS', err);
+      fallbackTTS(text);
+    });
+    return;
+  }
+  fallbackTTS(text);
+}
+
+function fallbackTTS(text) {
+  if (!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'ja-JP';
   u.rate = 0.85;
-  // try to pick a Japanese voice
   const voices = window.speechSynthesis.getVoices();
   const ja = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
   if (ja) u.voice = ja;
   window.speechSynthesis.speak(u);
-}
-// Some browsers load voices async
-if ('speechSynthesis' in window) {
-  window.speechSynthesis.onvoiceschanged = () => {};
 }
 
 function totalKanaLearned() {
