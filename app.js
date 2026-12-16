@@ -1440,11 +1440,46 @@ function initFirebaseAuth() {
 }
 
 const RENAKO_MOTIVATIONS = [
-  "Belajar sedikit hari ini, satu langkah ke depan menuju goal lo. 🌸",
-  "Konsistensi 1.5 jam lebih kuat dari begadang 10 jam. 💪",
-  "Jalan pelan-pelan, asal ga berhenti. Gitu kan? 🚀",
-  "Gak usah buru-buru, asal tiap hari maju. Kita bisa kok. 🌱",
-  "Nanti juga terbiasa. Mulai aja dulu, biar gak stuck di hari pertama."
+  "Setiap hari 10 menit juga ngefek. 頑張って！🌸",
+  "Jangan cuma dipikirin, langsung dicoba. 使ってみよう！💪",
+  "Salah itu tanda lo lagi ngejaga. 大丈夫だよ！🚀",
+  "10 kata yang dipakai terus, lebih nempel daripada 100 kata yang cuma dihafal. 毎日少し！🌱",
+  "Listening 5 menit sehari, 30 hari jadi 150 menit. Lumayan! 聞き続けよう！👂",
+  "Gak usah nunggu siap, mulai aja dari yang paling dasar. 始めること！⚡",
+  "Nanya lebih baik daripada stuck diem. 聞こう！📚",
+  "Gak paham hari ini, besok bakal lebih paham. 明日も頑張ろう！🌤️",
+  "Baca, dengerin, cobain ngomong. Ulangi terus. 繰り返そう！🔄",
+  "Anime/J-drama bukan cuma buat hiburan, bisa jadi alat belajar juga. 楽しもう！🎬",
+  "Eka/i/ka/ku/ki/ke/ko/ko, hafalin pelan-pelan. かな、もっと！🔤",
+  "Salah ekan/okon/kan itu normal, itu bagian dari belajar. 大丈夫！✅",
+  "Satu kalimat hari ini, besok jadi dua. Chibi Renako approve. 🌸",
+  "Konsistensi kecil tiap hari > begadang narget 10 jam. 毎日！💯",
+  "Kata kerja itu bisa ngubah mood, belajar satu per satu. 動詞、ゆっくり！🏃",
+  "Gak usah malu salah, yang malu itu cuma lo sendiri. 恥ずかしいのは自分だけ！😎",
+  "Hafal 5 kata, bikin 1 kalimat. Ulangi. 文を作る！🧩",
+  "Belajar bahasa itu kayak ngecharge HP, tiap hari dikit-dikit. 充電中！🔋",
+  "Gak perlu cepat, asal tiap hari maju. 少しずつ、前に！🚀",
+  "Nonton 1 scene pakai sub Jepang, besok lebih paham. 見よう！📺",
+  "Kanji itu gambar cerita, bukan hantu. 漢字、友達！👀",
+  "Yang penting bukan sempurna, tapi konsisten. 完璧じゃなくて、続けること！🌟",
+  "Kalau stuck 5 menit, pindah soal dulu, nanti balik. 後で戻る！⏩",
+  "Salah grammar itu tanda lo lagi ngejaga batas. 文法、練習中！🛠️",
+  "Setiap soal yang lo kerjain, besok bakal lebih gampang. 問題を解く！✏️",
+  "Dengerin sekali lagi, besok jadi lebih jernih. もう一度！🎧",
+  "Jangan bandingkan sama yang lain, bandingkan sama kemarin. 昨日より！📈",
+  "Hafalan itu kayak namanan, dikit-dikit jadi kuat. 単語、食べよう！🍙",
+  "Lo udah mulai, itu lebih jauh dari yang masih cuma ngerencanain. 始めた！🏁",
+  "Gak usah takut salah, yang takut itu cuma lo sendiri. 大丈夫、聞こう！🗣️",
+  "Satu kata baru hari ini, besok jadi senjata. 新語、使おう！⚔️",
+  "Belajar bahasa itu maraton, bukan sprint. 長距離！🏃‍♂️",
+  "Kalau capek, istirahat, tapi besok balik lagi. 明日、また！☀️",
+  "Kata-kata itu kayak kunci, makin banyak makin banyak pintu yang bisa dibuka. キー、もっと！🔑",
+  "Gak usah nunggu mood, mulai aja. モードじゃなくて、行動！⚡",
+  "Setiap hari 1 soal, 1 bulan jadi 30 soal. 問題を続ける！📊",
+  "Salah ekan/okon/kan? Gak apa-apa, yang penting belajar. 大丈夫、次！✅",
+  "Lo nanya, lo maju. Lo ngomong, lo kuat. 聞いて、話して！🗣️",
+  "Niat besar, langkah kecil. 大きな目標、小さな一歩！🌱",
+  "Belajar itu investasi, bukan beban. 投資中！💎"
 ];
 
 function renderRenakoGreeting() {
@@ -1457,7 +1492,9 @@ function renderRenakoGreeting() {
   if (currentUser) {
     const full = currentUser.displayName || (currentUser.email ? currentUser.email.split('@')[0] : '') || 'Kawan';
     const nama = full.trim().split(/\s+/)[0];
-    const motivation = RENAKO_MOTIVATIONS[new Date().getDate() % RENAKO_MOTIVATIONS.length];
+    const year = new Date().getFullYear();
+    const dayOfYear = Math.floor((Date.now() - new Date(year, 0, 0)) / 86400000);
+    const motivation = RENAKO_MOTIVATIONS[dayOfYear % RENAKO_MOTIVATIONS.length];
     bubble.textContent = `Halo, ${nama}! ${motivation}`;
   } else {
     bubble.textContent = 'Login terlebih dahulu untuk menyimpan progresmu 🌸';
