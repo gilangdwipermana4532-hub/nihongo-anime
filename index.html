@@ -150,6 +150,9 @@
             <span class="hero-tag">🌸 Anime Learning Mode</span>
             <h2>Belajar Jepang jadi<br><span class="pink">lebih seru!</span></h2>
             <p>Mulai dari Hiragana, Kosakata, sampai Kanji dasar N5. Kumpulkan XP, jaga streak, dan latihan tiap hari bareng suasana anime yang imut.</p>
+            <div style="margin: 0.75rem 0; padding: 0.65rem 0.9rem; border-radius: 10px; background: var(--pink-soft); border: 1px dashed var(--pink); font-size: 0.85rem; line-height: 1.5; color: var(--ink);">
+              🛠️ <strong>Catatan Developer:</strong> Web ini masih dalam tahap pengembangan. Kalau ada bug atau kerusakan, mohon dimaklumi ya 🙏
+            </div>
             <div class="renako-greeting">
               <div class="renako-char" id="renakoChar" aria-hidden="true"></div>
               <div class="renako-bubble" id="renakoBubble">Login terlebih dahulu untuk menyimpan progresmu 🌸</div>
@@ -282,13 +285,28 @@
           
           <!-- Penjelasan Dakuon, Handakuon & Yoon -->
           <div class="panel" style="margin-top: 1.5rem; background: var(--card); border: 1px solid var(--border); padding: 1.25rem; border-radius: 12px;">
-            <h4 style="margin-bottom: 0.75rem; color: var(--accent);">💡 Panduan Jenis Huruf Kana (Dasar, Dakuon, Handakuon, Yōon)</h4>
-            <ul style="padding-left: 1.2rem; font-size: 0.95rem; line-height: 1.6; color: var(--foreground);">
-              <li><strong>Huruf Dasar (Seion):</strong> 46 huruf utama dalam Hiragana/Katakana (contoh: あ/ア, か/カ, さ/サ).</li>
-              <li><strong>Dakuon (濁音 / Bunyi Suara Tebal):</strong> Huruf dasar yang ditambah tanda titik dua di kanan atas (<code style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">゛</code> / <em>tenten</em>) untuk mengubah bunyi huruf (misal: baris *K* $\rightarrow$ *G*, baris *S* $\rightarrow$ *Z*, baris *T* $\rightarrow$ *D*, baris *H* $\rightarrow$ *B*). Contoh: <span style="color: var(--accent);">か (ka) $\rightarrow$ が (ga)</span>, <span style="color: var(--accent);">さ (sa) $\rightarrow$ ざ (za)</span>.</li>
-              <li><strong>Handakuon (半濁音 / Bunyi Setengah Tebal):</strong> Huruf baris *H* (は, ひ, ふ, へ, ほ / ハ, ヒ, フ, ヘ, ホ) yang ditambah tanda bulatan kecil di kanan atas (<code style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">゜</code> / <em>maru</em>) sehingga bunyinya berubah menjadi huruf **P**. Contoh: <span style="color: var(--accent);">は (ha) $\rightarrow$ ぱ (pa)</span>, <span style="color: var(--accent);">ひ (hi) $\rightarrow$ ぴ (pi)</span>.</li>
-              <li><strong>Yōon (拗音 / Bunyi Gabungan):</strong> Kombinasi huruf konsonan berbunyi *i* (seperti き, し, ち, dll.) yang diikuti oleh huruf kecil **ゃ (ya), ゆ (yu), ょ (yo)** (dalam Katakana: ャ, ュ, ョ) untuk membentuk satu suku kata gabungan. Contoh: <span style="color: var(--accent);">き (ki) + ゃ (ya) = きゃ (kya)</span>, <span style="color: var(--accent);">し (shi) + ゅ (shu) = しゅ (shu)</span>.</li>
-            </ul>
+            <h4 style="margin-bottom: 0.75rem; color: var(--accent);">💡 Cara Kerja Huruf Kana</h4>
+            <div style="font-size: 0.95rem; line-height: 1.7; color: var(--foreground); display: grid; gap: 0.9rem;">
+              <div>
+                <strong style="color: var(--accent);">1. Huruf Dasar</strong>
+                <p style="margin: 0.25rem 0 0;">Ini 46 huruf utama (misalnya <strong>あ = a</strong>, <strong>か = ka</strong>, <strong>さ = sa</strong>). Semua huruf lain berasal dari sini.</p>
+              </div>
+              <div>
+                <strong style="color: var(--accent);">2. Dakuon (tambah tanda titik <span style="font-size: 1.3rem;">゛</span>)</strong>
+                <p style="margin: 0.25rem 0 0;">Taruh tanda titik kecil <strong>゛</strong> di kanan atas huruf dasar, bunyinya ikut berubah. Contohnya:</p>
+                <p style="margin: 0.25rem 0 0; padding-left: 0.5rem;">か (ka) + titik = <strong style="color: var(--accent);">が (ga)</strong> &nbsp;•&nbsp; さ (sa) + titik = <strong style="color: var(--accent);">ざ (za)</strong> &nbsp;•&nbsp; と (to) + titik = <strong style="color: var(--accent);">だ (da)</strong></p>
+              </div>
+              <div>
+                <strong style="color: var(--accent);">3. Handakuon (tambah tanda bulat <span style="font-size: 1.3rem;">゜</span>)</strong>
+                <p style="margin: 0.25rem 0 0;">Taruh tanda bulatan kecil <strong>゜</strong> di kanan atas huruf baris H, bunyinya berubah jadi huruf <strong>P</strong>. Contohnya:</p>
+                <p style="margin: 0.25rem 0 0; padding-left: 0.5rem;">は (ha) + bulat = <strong style="color: var(--accent);">ぱ (pa)</strong> &nbsp;•&nbsp; ひ (hi) + bulat = <strong style="color: var(--accent);">ぴ (pi)</strong></p>
+              </div>
+              <div>
+                <strong style="color: var(--accent);">4. Yōon (gabungan dengan huruf kecil)</strong>
+                <p style="margin: 0.25rem 0 0;">Satu huruf + huruf kecil <strong>ゃ, ゅ, ょ</strong> dibaca sebagai satu suku kata saja. Contohnya:</p>
+                <p style="margin: 0.25rem 0 0; padding-left: 0.5rem;">き (ki) + ゃ kecil = <strong style="color: var(--accent);">きゃ (kya)</strong> &nbsp;•&nbsp; し (shi) + ゅ kecil = <strong style="color: var(--accent);">しゅ (shu)</strong></p>
+              </div>
+            </div>
           </div>
 
           <p class="muted-note" style="margin-top: 1rem;">Tips: Hiragana untuk kata asli Jepang, Katakana untuk kata serapan (mis. コーヒー = kopi).</p>
