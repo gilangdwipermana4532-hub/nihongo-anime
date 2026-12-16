@@ -1428,6 +1428,22 @@ function initFirebaseAuth() {
   renderAuthUI();
 }
 
+function renderRenakoGreeting() {
+  const charEl = document.getElementById('renakoChar');
+  const bubble = document.getElementById('renakoBubble');
+  if (!charEl || !bubble) return;
+
+  charEl.innerHTML = RENAKO_FRONT;
+
+  if (currentUser) {
+    const full = currentUser.displayName || (currentUser.email ? currentUser.email.split('@')[0] : '') || 'Kawan';
+    const nama = full.trim().split(/\s+/)[0];
+    bubble.textContent = `Halo, ${nama}! Selamat belajar, progresmu tersimpan di akun ini 🌸`;
+  } else {
+    bubble.textContent = 'Login terlebih dahulu untuk menyimpan progresmu 🌸';
+  }
+}
+
 function renderAuthUI() {
   const btn = document.getElementById('authBtn');
   const btnText = document.getElementById('authBtnText');
@@ -1437,6 +1453,8 @@ function renderAuthUI() {
   const nameEl = document.getElementById('authName');
   const emailEl = document.getElementById('authEmail');
   const note = document.getElementById('authSyncNote');
+
+  renderRenakoGreeting();
 
   if (!btn) return;
 

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Mochiy+Pop+One&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20260420" />
+  <link rel="stylesheet" href="style.css?v=20260421" />
 </head>
 <body>
   <!-- Sakura petals -->
@@ -150,6 +150,10 @@
             <span class="hero-tag">🌸 Anime Learning Mode</span>
             <h2>Belajar Jepang jadi<br><span class="pink">lebih seru!</span></h2>
             <p>Mulai dari Hiragana, Kosakata, sampai Kanji dasar N5. Kumpulkan XP, jaga streak, dan latihan tiap hari bareng suasana anime yang imut.</p>
+            <div class="renako-greeting">
+              <div class="renako-char" id="renakoChar" aria-hidden="true"></div>
+              <div class="renako-bubble" id="renakoBubble">Login terlebih dahulu untuk menyimpan progresmu 🌸</div>
+            </div>
             <div class="hero-actions">
               <button class="btn-primary" id="startLearningBtn" data-goto="kana">Mulai Belajar</button>
               <button class="btn-ghost" data-goto="flashcard">Coba Flashcard</button>
@@ -585,11 +589,11 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
-  <script src="firebase-config.js?v=20260420"></script>
+  <script src="firebase-config.js?v=20260421"></script>
 
-  <script src="data.js?v=20260420"></script>
-  <script src="audio_manifest.js?v=20260420"></script>
-  <script src="app.js?v=20260420"></script>
+  <script src="data.js?v=20260421"></script>
+  <script src="audio_manifest.js?v=20260421"></script>
+  <script src="app.js?v=20260421"></script>
   <script>
     // Sakura petals generator
     (function(){
