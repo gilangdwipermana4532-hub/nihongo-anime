@@ -4,7 +4,7 @@
  * Keamanan data diatur lewat Firebase Auth + Firestore Rules.
  */
 window.FIREBASE_CONFIG = {
-  apiKey: "AIzaSyABOEOyv2bL0S_2zLEdL8dMAuEW-2nDyDE",
+  apiKey: "AIzaSyAbOEQv2bLOS_2zLEd8Ld8MAuEW-2nDyDE",
   authDomain: "langz-project-ecbf5.firebaseapp.com",
   projectId: "langz-project-ecbf5",
   storageBucket: "langz-project-ecbf5.firebasestorage.app",
