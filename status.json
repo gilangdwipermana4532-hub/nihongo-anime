@@ -1,5 +1,6 @@
 {
   "maintenance": false,
   "message": "Web sedang diperbarui. Coba lagi sebentar ya! ✨",
-  "version": "2026-04-02-1"
+  "version": "2026-04-02-1",
+  "_howto": "Set maintenance=true untuk tampilkan layar 'sedang di-update'. Naikkan version (mis. 2026-04-03-1) saat rilis fitur baru agar user yang sedang buka web dapat banner 'muat ulang'."
 }

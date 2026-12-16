@@ -1335,8 +1335,8 @@ function setupProgress() {
 }
 
 // ===== UPDATE / MAINTENANCE NOTICE =====
-const APP_VERSION = '2026-04-02-1';
 const STATUS_URL = 'status.json';
+let _statusBaselineVersion = null;
 
 async function checkSiteStatus(manual = false) {
   try {
@@ -1355,8 +1355,13 @@ async function checkSiteStatus(manual = false) {
       if (overlay) overlay.classList.add('hidden');
     }
 
-    // new version available
-    if (status.version && status.version !== APP_VERSION) {
+    // version banner: show when version changes AFTER this page was opened
+    if (_statusBaselineVersion === null && status.version) {
+      _statusBaselineVersion = status.version;
+    }
+    const versionChanged = !!(status.version && _statusBaselineVersion && status.version !== _statusBaselineVersion);
+    const forceBanner = !!status.updateAvailable;
+    if (versionChanged || forceBanner) {
       const bmsg = document.getElementById('updateBannerMsg');
       if (bmsg) bmsg.textContent = status.message || '✨ Ada versi baru nih! Muat ulang biar dapat fitur terbaru.';
       if (banner) banner.classList.remove('hidden');
