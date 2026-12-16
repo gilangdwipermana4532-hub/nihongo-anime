@@ -1439,6 +1439,14 @@ function initFirebaseAuth() {
   renderAuthUI();
 }
 
+const RENAKO_MOTIVATIONS = [
+  "Belajar sedikit hari ini, satu langkah ke depan menuju goal lo. 🌸",
+  "Konsistensi 1.5 jam lebih kuat dari begadang 10 jam. 💪",
+  "Jalan pelan-pelan, asal ga berhenti. Gitu kan? 🚀",
+  "Gak usah buru-buru, asal tiap hari maju. Kita bisa kok. 🌱",
+  "Nanti juga terbiasa. Mulai aja dulu, biar gak stuck di hari pertama."
+];
+
 function renderRenakoGreeting() {
   const charEl = document.getElementById('renakoChar');
   const bubble = document.getElementById('renakoBubble');
@@ -1449,7 +1457,8 @@ function renderRenakoGreeting() {
   if (currentUser) {
     const full = currentUser.displayName || (currentUser.email ? currentUser.email.split('@')[0] : '') || 'Kawan';
     const nama = full.trim().split(/\s+/)[0];
-    bubble.textContent = `Halo, ${nama}! Selamat belajar, progresmu tersimpan di akun ini 🌸`;
+    const motivation = RENAKO_MOTIVATIONS[new Date().getDate() % RENAKO_MOTIVATIONS.length];
+    bubble.textContent = `Halo, ${nama}! ${motivation}`;
   } else {
     bubble.textContent = 'Login terlebih dahulu untuk menyimpan progresmu 🌸';
   }
