@@ -31,6 +31,7 @@ function loadState() {
 }
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  scheduleCloudSave();
 }
 function todayStr() {
   const d = new Date();
@@ -1334,6 +1335,221 @@ function setupProgress() {
   });
 }
 
+// ===== GOOGLE LOGIN (Firebase, optional) =====
+let firebaseReady = false;
+let firebaseAuth = null;
+let firebaseDb = null;
+let currentUser = null;
+let cloudSaveTimer = null;
+let applyingCloudState = false;
+
+function firebaseIsConfigured() {
+  const cfg = window.FIREBASE_CONFIG || {};
+  return !!(window.FIREBASE_ENABLED && window.firebase && cfg.apiKey && !String(cfg.apiKey).startsWith('PASTE_') && cfg.projectId && !String(cfg.projectId).startsWith('PASTE_'));
+}
+
+function initFirebaseAuth() {
+  const btn = document.getElementById('authBtn');
+  const menu = document.getElementById('authMenu');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  if (btn) {
+    btn.addEventListener('click', async () => {
+      if (!firebaseIsConfigured()) {
+        toast('Login belum aktif. Isi firebase-config.js dulu (lihat panduan).');
+        return;
+      }
+      if (currentUser) {
+        menu?.classList.toggle('hidden');
+        return;
+      }
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        await firebaseAuth.signInWithPopup(provider);
+      } catch (e) {
+        console.error('Login error', e);
+        toast('Gagal login Google: ' + (e && e.code ? e.code : 'coba lagi'));
+      }
+    });
+  }
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', async () => {
+      try { await firebaseAuth.signOut(); } catch (e) { console.error(e); }
+      menu?.classList.add('hidden');
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const wrap = document.querySelector('.auth-wrap');
+    if (wrap && !wrap.contains(e.target)) menu?.classList.add('hidden');
+  });
+
+  if (!firebaseIsConfigured()) {
+    renderAuthUI();
+    return;
+  }
+
+  try {
+    if (!firebase.apps.length) firebase.initializeApp(window.FIREBASE_CONFIG);
+    firebaseAuth = firebase.auth();
+    firebaseDb = firebase.firestore();
+    firebaseReady = true;
+    firebaseAuth.onAuthStateChanged(handleAuthStateChange);
+  } catch (e) {
+    console.error('Firebase init error', e);
+    firebaseReady = false;
+  }
+  renderAuthUI();
+}
+
+function renderAuthUI() {
+  const btn = document.getElementById('authBtn');
+  const btnText = document.getElementById('authBtnText');
+  const icon = btn?.querySelector('.auth-btn-icon');
+  const menu = document.getElementById('authMenu');
+  const avatar = document.getElementById('authAvatar');
+  const nameEl = document.getElementById('authName');
+  const emailEl = document.getElementById('authEmail');
+  const note = document.getElementById('authSyncNote');
+
+  if (!btn) return;
+
+  if (!firebaseIsConfigured()) {
+    btnText.textContent = 'Login';
+    btn.title = 'Login Google (belum dikonfigurasi)';
+    if (icon) { icon.style.display = ''; icon.textContent = 'G'; }
+    if (avatar) avatar.classList.add('hidden');
+    if (note) note.textContent = 'Login Google belum diaktifkan (perlu konfigurasi Firebase).';
+    return;
+  }
+
+  if (currentUser) {
+    const display = currentUser.displayName || 'Akun Google';
+    btnText.textContent = display.split(' ')[0].slice(0, 12);
+    btn.title = 'Akun: ' + display;
+    btn.classList.add('logged-in');
+    if (icon) icon.style.display = 'none';
+    if (avatar) {
+      if (currentUser.photoURL) { avatar.src = currentUser.photoURL; avatar.classList.remove('hidden'); }
+      else { avatar.classList.add('hidden'); if (icon) { icon.style.display=''; icon.textContent = (display[0]||'U').toUpperCase(); } }
+    }
+    if (nameEl) nameEl.textContent = display;
+    if (emailEl) emailEl.textContent = currentUser.email || '';
+    if (note) note.textContent = 'Progres belajar tersinkron ke akun ini.';
+  } else {
+    btnText.textContent = 'Login';
+    btn.title = 'Login dengan Google';
+    btn.classList.remove('logged-in');
+    if (icon) { icon.style.display = ''; icon.textContent = 'G'; }
+    if (avatar) avatar.classList.add('hidden');
+    menu?.classList.add('hidden');
+    if (note) note.textContent = 'Login untuk simpan progres ke akun Google.';
+  }
+}
+
+async function handleAuthStateChange(user) {
+  currentUser = user || null;
+  renderAuthUI();
+  if (currentUser) {
+    toast('Login sebagai ' + (currentUser.displayName || currentUser.email || 'user'));
+    await loadCloudStateAndMerge();
+  } else {
+    // signed out: keep local state as-is
+  }
+}
+
+function mergeStates(local, cloud) {
+  // pick the "richer" state; merge known maps so nothing is lost
+  const merged = { ...defaultState(), ...cloud, ...local };
+  const mergeMap = (a,b) => ({ ...(a||{}), ...(b||{}) });
+  merged.learnedKana = mergeMap(cloud.learnedKana, local.learnedKana);
+  merged.learnedVocab = mergeMap(cloud.learnedVocab, local.learnedVocab);
+  merged.knownKanji = mergeMap(cloud.knownKanji, local.knownKanji);
+  merged.srs = { ...(cloud.srs||{}), ...(local.srs||{}) };
+  merged.xp = Math.max(Number(local.xp||0), Number(cloud.xp||0));
+  merged.quizCorrect = Math.max(Number(local.quizCorrect||0), Number(cloud.quizCorrect||0));
+  merged.quizTotal = Math.max(Number(local.quizTotal||0), Number(cloud.quizTotal||0));
+  merged.levelBest = Math.max(Number(local.levelBest||0), Number(cloud.levelBest||0));
+  merged.levelCur = Math.max(Number(local.levelCur||1), Number(cloud.levelCur||1));
+  merged.streak = Math.max(Number(local.streak||0), Number(cloud.streak||0));
+  // keep most recent daily/streak dates
+  merged.lastStudyDate = (local.lastStudyDate > cloud.lastStudyDate ? local.lastStudyDate : cloud.lastStudyDate) || local.lastStudyDate || cloud.lastStudyDate || null;
+  merged.lastStreakDate = (local.lastStreakDate > cloud.lastStreakDate ? local.lastStreakDate : cloud.lastStreakDate) || local.lastStreakDate || cloud.lastStreakDate || null;
+  merged.dailyXpDate = (local.dailyXpDate > cloud.dailyXpDate ? local.dailyXpDate : cloud.dailyXpDate) || local.dailyXpDate || cloud.dailyXpDate || null;
+  if (merged.dailyXpDate === local.dailyXpDate && merged.dailyXpDate === cloud.dailyXpDate) {
+    merged.dailyXp = Math.max(Number(local.dailyXp||0), Number(cloud.dailyXp||0));
+  } else if (merged.dailyXpDate === local.dailyXpDate) {
+    merged.dailyXp = Number(local.dailyXp||0);
+  } else {
+    merged.dailyXp = Number(cloud.dailyXp||0);
+  }
+  // merge history (newest-first, dedupe by text+date+xp)
+  const seen = new Set();
+  const hist = [];
+  [...(local.history||[]), ...(cloud.history||[])].forEach(h => {
+    const k = (h.date||'')+'|'+(h.text||'')+'|'+(h.xp||'');
+    if (seen.has(k)) return; seen.add(k); hist.push(h);
+  });
+  merged.history = hist.slice(0,40);
+  return merged;
+}
+
+async function loadCloudStateAndMerge() {
+  if (!firebaseReady || !currentUser || !firebaseDb) return;
+  try {
+    const ref = firebaseDb.collection('users').doc(currentUser.uid);
+    const snap = await ref.get();
+    if (snap.exists) {
+      const cloud = snap.data().state || {};
+      const merged = mergeStates(state, cloud);
+      applyingCloudState = true;
+      state = merged;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      applyingCloudState = false;
+      refreshAllUI();
+      toast('Progres akun dimuat & disinkronkan.');
+      // push merged back so cloud has union
+      await ref.set({ state: merged, updatedAt: firebase.firestore.FieldValue.serverTimestamp(), email: currentUser.email || null }, { merge: true });
+    } else {
+      // first time: push local to cloud
+      await ref.set({ state: state, updatedAt: firebase.firestore.FieldValue.serverTimestamp(), email: currentUser.email || null, createdAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+      toast('Progres lokal disimpan ke akun Google.');
+    }
+  } catch (e) {
+    console.error('Cloud load error', e);
+    toast('Gagal sinkron cloud (cek Firestore rules/config).');
+  }
+}
+
+function scheduleCloudSave() {
+  if (!firebaseReady || !currentUser || !firebaseDb || applyingCloudState) return;
+  clearTimeout(cloudSaveTimer);
+  cloudSaveTimer = setTimeout(async () => {
+    try {
+      await firebaseDb.collection('users').doc(currentUser.uid).set({
+        state: state,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+        email: currentUser.email || null
+      }, { merge: true });
+    } catch (e) {
+      console.error('Cloud save error', e);
+    }
+  }, 1500);
+}
+
+function refreshAllUI() {
+  try { renderStats(); } catch(e){}
+  try { renderKana(); } catch(e){}
+  try { renderVocab(); } catch(e){}
+  try { renderFlashcard(); } catch(e){}
+  try { renderKanjiList(); } catch(e){}
+  try { renderGrammar(); } catch(e){}
+  try { renderListening(); } catch(e){}
+  try { renderGame(); } catch(e){}
+  try { renderLevelGame(); } catch(e){}
+  try { renderDict(); } catch(e){}
+  try { renderProgress(); } catch(e){}
+}
+
 // ===== UPDATE / MAINTENANCE NOTICE =====
 const STATUS_URL = 'status.json';
 let _statusBaselineVersion = null;
@@ -1387,6 +1603,7 @@ function setupUpdateNotice() {
 // ===== INIT =====
 function init() {
   ensureDaily();
+  initFirebaseAuth();
   setupNav();
   setupUpdateNotice();
   setupKana();

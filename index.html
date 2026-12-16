@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Mochiy+Pop+One&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20260402" />
+  <link rel="stylesheet" href="style.css?v=20260416" />
 </head>
 <body>
   <!-- Sakura petals -->
@@ -122,6 +122,24 @@
             LV <span id="levelNum">1</span>
           </div>
           <button class="pill btn-pill" id="soundToggle" title="Toggle suara">🔊</button>
+
+          <div class="auth-wrap">
+            <button class="pill btn-pill auth-btn" id="authBtn" type="button" title="Login dengan Google">
+              <span class="auth-btn-icon">G</span>
+              <span id="authBtnText">Login</span>
+            </button>
+            <div class="auth-menu hidden" id="authMenu">
+              <div class="auth-menu-head">
+                <img id="authAvatar" class="auth-avatar" alt="" referrerpolicy="no-referrer" />
+                <div>
+                  <div class="auth-name" id="authName">User</div>
+                  <div class="auth-email" id="authEmail"></div>
+                </div>
+              </div>
+              <div class="auth-menu-note" id="authSyncNote">Progres tersimpan di akun ini.</div>
+              <button class="btn-ghost btn-small auth-logout" id="logoutBtn" type="button">Logout</button>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -553,9 +571,15 @@
       <button class="btn-ghost btn-small" id="updateDismissBtn" type="button">Nanti</button>
     </div>
   </div>
-  <script src="data.js?v=20260402"></script>
-  <script src="audio_manifest.js?v=20260402"></script>
-  <script src="app.js?v=20260402"></script>
+  <!-- Firebase (Google login) - optional, aktifkan via firebase-config.js -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js?v=20260416"></script>
+
+  <script src="data.js?v=20260416"></script>
+  <script src="audio_manifest.js?v=20260416"></script>
+  <script src="app.js?v=20260416"></script>
   <script>
     // Sakura petals generator
     (function(){
