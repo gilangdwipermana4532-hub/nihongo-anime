@@ -825,3 +825,51 @@ img, svg { display: block; }
 .auth-menu-note { color: #8d7a89; font-size: 0.78rem; margin-bottom: 10px; line-height: 1.5; }
 .auth-logout { width: 100%; }
 .auth-btn.logged-in { padding-left: 10px; }
+
+/* Support / Saweria card */
+.support-card {
+  margin: 0 auto 18px;
+  max-width: 860px;
+  background: linear-gradient(135deg, #fff7fb, #ffffff);
+  border: 2px solid #ffd9e9;
+  border-radius: 22px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  box-shadow: 0 10px 24px rgba(232, 93, 150, 0.10);
+}
+.support-card-text h4 {
+  margin: 6px 0 4px;
+  color: #e85d96;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+.support-card-text p {
+  margin: 0;
+  color: #7a6878;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.support-badge {
+  display: inline-block;
+  background: #fff0f7;
+  color: #e85d96;
+  border: 1px solid #ffd0e3;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.support-btn {
+  text-decoration: none;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.support-btn span { margin-right: 4px; }
+@media (max-width: 700px) {
+  .support-card { flex-direction: column; align-items: flex-start; }
+  .support-btn { width: 100%; text-align: center; }
+}
