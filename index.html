@@ -534,6 +534,25 @@
 
   <div class="toast" id="toast"></div>
 
+
+  <!-- Update / maintenance notice -->
+  <div id="maintenanceOverlay" class="maintenance-overlay hidden" aria-live="polite">
+    <div class="maintenance-card">
+      <div class="maintenance-emoji">🛠️✨</div>
+      <h2>Web sedang di-update</h2>
+      <p id="maintenanceMsg">Renako lagi merapikan fitur baru. Coba lagi sebentar ya!</p>
+      <div class="maintenance-sub">Halaman ini akan otomatis dicek lagi.</div>
+      <button class="btn-primary" id="maintenanceRetryBtn" type="button">Coba cek lagi</button>
+    </div>
+  </div>
+
+  <div id="updateBanner" class="update-banner hidden" aria-live="polite">
+    <span id="updateBannerMsg">✨ Ada versi baru nih! Muat ulang biar dapat fitur terbaru.</span>
+    <div class="update-banner-actions">
+      <button class="btn-secondary btn-small" id="updateReloadBtn" type="button">Muat ulang</button>
+      <button class="btn-ghost btn-small" id="updateDismissBtn" type="button">Nanti</button>
+    </div>
+  </div>
   <script src="data.js?v=20260402"></script>
   <script src="audio_manifest.js?v=20260402"></script>
   <script src="app.js?v=20260402"></script>

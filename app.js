@@ -1334,10 +1334,56 @@ function setupProgress() {
   });
 }
 
+// ===== UPDATE / MAINTENANCE NOTICE =====
+const APP_VERSION = '2026-04-02-1';
+const STATUS_URL = 'status.json';
+
+async function checkSiteStatus(manual = false) {
+  try {
+    const res = await fetch(STATUS_URL + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return;
+    const status = await res.json();
+    const overlay = document.getElementById('maintenanceOverlay');
+    const msg = document.getElementById('maintenanceMsg');
+    const banner = document.getElementById('updateBanner');
+
+    // maintenance mode
+    if (status.maintenance) {
+      if (msg) msg.textContent = status.message || 'Web sedang diperbarui. Coba lagi sebentar ya!';
+      if (overlay) overlay.classList.remove('hidden');
+    } else {
+      if (overlay) overlay.classList.add('hidden');
+    }
+
+    // new version available
+    if (status.version && status.version !== APP_VERSION) {
+      const bmsg = document.getElementById('updateBannerMsg');
+      if (bmsg) bmsg.textContent = status.message || '✨ Ada versi baru nih! Muat ulang biar dapat fitur terbaru.';
+      if (banner) banner.classList.remove('hidden');
+      if (manual) toast('Ada versi baru tersedia.');
+    } else if (manual) {
+      if (!status.maintenance) toast('Web sudah versi terbaru.');
+      if (banner) banner.classList.add('hidden');
+    }
+  } catch (e) {
+    if (manual) toast('Gagal cek status update (mungkin offline).');
+  }
+}
+
+function setupUpdateNotice() {
+  const retryBtn = document.getElementById('maintenanceRetryBtn');
+  const reloadBtn = document.getElementById('updateReloadBtn');
+  const dismissBtn = document.getElementById('updateDismissBtn');
+  if (retryBtn) retryBtn.addEventListener('click', () => checkSiteStatus(true));
+  if (reloadBtn) reloadBtn.addEventListener('click', () => location.reload());
+  if (dismissBtn) dismissBtn.addEventListener('click', () => document.getElementById('updateBanner')?.classList.add('hidden'));
+}
+
 // ===== INIT =====
 function init() {
   ensureDaily();
   setupNav();
+  setupUpdateNotice();
   setupKana();
   setupVocab();
   setupFlashcard();
@@ -1364,6 +1410,10 @@ function init() {
 
   // default page
   showPage('home');
+
+  // cek status update saat buka + tiap 60 detik
+  checkSiteStatus(false);
+  setInterval(() => checkSiteStatus(false), 60000);
 }
 
 document.addEventListener('DOMContentLoaded', init);
