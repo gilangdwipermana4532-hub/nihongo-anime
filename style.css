@@ -363,21 +363,67 @@ img, svg { display: block; }
 .icon-btn:hover { background: #fff0f6; border-color: #ffcce0; }
 .icon-btn.learned { background: #ecfff3; border-color: #bfe8ce; color: #2f9e5f; }
 /* Flashcard */
-.fc-area { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 10px 0; }
-.fc-card { width: min(620px, 100%); min-height: 250px; height: auto; perspective: 1000px; cursor: pointer; margin: 0 auto; }
+.fc-area { display: flex; flex-direction: column; align-items: stretch; gap: 20px; padding: 10px 0; width: 100%; }
+.fc-card-wrap {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 320px;
+  align-self: stretch;
+}
+.fc-card {
+  width: min(680px, 100%);
+  height: 320px;
+  min-height: 320px;
+  aspect-ratio: 16 / 9;
+  perspective: 1200px;
+  cursor: pointer;
+  display: block;
+  margin: 0 auto;
+  position: relative;
+  flex-shrink: 0;
+}
 .fc-inner {
-  position: relative; width: 100%; min-height: 250px; height: 100%;
-  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+@media (max-width: 700px) {
+  .fc-card { height: 260px; min-height: 260px; }
+  .fc-inner { min-height: 260px; }
+  .fc-face { padding: 20px 18px; gap: 12px; }
+  .fc-word { font-size: 1.7rem; }
+  .fc-right-char, .fc-right-char svg { width: 68px; height: 68px; }
 }
 .fc-card.flipped .fc-inner { transform: rotateY(180deg); }
 .fc-face {
-  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  border-radius: 20px; padding: 24px 30px;
-  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 24px;
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
   border: 2px solid #ffd9e9;
   box-shadow: 0 16px 36px rgba(232, 93, 150, 0.12);
-  box-sizing: border-box; background: #fff;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.fc-front { background: linear-gradient(135deg, #fff7fb, #ffffff); }
+.fc-back {
+  background: linear-gradient(135deg, #f8f4ff, #ffffff);
+  transform: rotateY(180deg);
+  border-color: #ddd3ff;
 }
 .fc-front { background: linear-gradient(135deg, #fff7fb, #fff); }
 .fc-back {
