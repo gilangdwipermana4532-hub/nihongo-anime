@@ -1363,12 +1363,30 @@ function initFirebaseAuth() {
         menu?.classList.toggle('hidden');
         return;
       }
+      const provider = new firebase.auth.GoogleAuthProvider();
       try {
-        const provider = new firebase.auth.GoogleAuthProvider();
         await firebaseAuth.signInWithPopup(provider);
       } catch (e) {
         console.error('Login error', e);
-        toast('Gagal login Google: ' + (e && e.code ? e.code : 'coba lagi'));
+        const code = e && e.code ? e.code : '';
+        // Popup diblokir / tidak didukung -> fallback ke redirect
+        if (code === 'auth/popup-blocked' || code === 'auth/cancelled-popup-request' || code === 'auth/operation-not-supported-in-this-environment') {
+          try {
+            await firebaseAuth.signInWithRedirect(provider);
+            return;
+          } catch (e2) {
+            console.error('Redirect login error', e2);
+            toast('Gagal login Google: ' + ((e2 && e2.code) || 'coba lagi'));
+            return;
+          }
+        }
+        const pesan = {
+          'auth/unauthorized-domain': 'Domain web ini belum diizinkan di Firebase (Authorized domains).',
+          'auth/operation-not-allowed': 'Login Google belum diaktifkan di Firebase Authentication.',
+          'auth/popup-closed-by-user': 'Popup login ditutup sebelum selesai.',
+          'auth/popup-blocked': 'Popup login diblokir browser. Izinkan popup lalu coba lagi.',
+        };
+        toast(pesan[code] || ('Gagal login Google: ' + (code || 'coba lagi')));
       }
     });
   }
@@ -1394,6 +1412,15 @@ function initFirebaseAuth() {
     firebaseDb = firebase.firestore();
     firebaseReady = true;
     firebaseAuth.onAuthStateChanged(handleAuthStateChange);
+    // Tangkap hasil redirect login (fallback saat popup diblokir)
+    firebaseAuth.getRedirectResult().catch((e) => {
+      if (!e) return;
+      console.error('Redirect result error', e);
+      const code = e.code || '';
+      if (code && code !== 'auth/no-auth-event') {
+        toast('Gagal login Google: ' + code);
+      }
+    });
   } catch (e) {
     console.error('Firebase init error', e);
     firebaseReady = false;
