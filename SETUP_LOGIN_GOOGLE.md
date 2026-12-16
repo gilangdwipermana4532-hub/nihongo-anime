@@ -29,6 +29,11 @@ service cloud.firestore {
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
+    // Laporan user baru ke admin (Gilang)
+    match /logs/new_users/{uid} {
+      allow write: if request.auth != null && request.auth.uid == uid;
+      allow read: if false; // hanya admin yang bisa baca di Firebase Console
+    }
   }
 }
 

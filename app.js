@@ -281,7 +281,7 @@ function renderStats() {
   const pct = Math.min(100, Math.round((state.dailyXp / state.dailyTarget) * 100));
   $('dailyXpFill').style.width = pct + '%';
 
-  $('statKana').textContent = `${totalKanaLearned()} / 46`;
+  $('statKana').textContent = `${totalKanaLearned()} / ${HIRAGANA.length}`;
   $('statWords').textContent = totalVocabLearned();
   $('statKanji').textContent = totalKanjiKnown();
   $('statAcc').textContent = accuracy() + '%';
@@ -1196,7 +1196,7 @@ function setupLevelGame(){
 
 // ===== LEARNING MAP (PETA BELAJAR) =====
 const LEARN_STEPS = [
-  {n:1, ico:'あ', name:'Hiragana', page:'kana', desc:'Fondasi paling awal: 46 huruf baca pertama. Tanpa ini, hal lain nggak bisa dimulai.'},
+  {n:1, ico:'あ', name:'Hiragana', page:'kana', desc:'Fondasi paling awal: huruf baca lengkap (dasar, dakuon, handakuon, yoon). Tanpa ini, hal lain nggak bisa dimulai.'},
   {n:2, ico:'カ', name:'Katakana', page:'kana', desc:'Huruf kedua untuk kata serapan asing (kopi, TV, robot). Pelajari setelah hiragana lancar.'},
   {n:3, ico:'📚', name:'Kosakata Dasar', page:'kosakata', desc:'Kata per topik: salam, angka, hari, keluarga, makanan. Mulai dari topik paling sering dipakai.'},
   {n:4, ico:'📖', name:'Tata Bahasa Dasar', page:'grammar', desc:'Partikel (wa, ga, wo) dan pola kalimat sederhana biar bisa menyusun kalimat sendiri.'},
@@ -1626,7 +1626,16 @@ async function loadCloudStateAndMerge() {
     } else {
       // first time: push local to cloud
       await ref.set({ state: state, updatedAt: firebase.firestore.FieldValue.serverTimestamp(), email: currentUser.email || null, createdAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
-      toast('Progres lokal disimpan ke akun Google.');
+      // lapor user baru (log ke Firestore logs/new_users)
+      try {
+        await firebaseDb.collection('logs/new_users').doc(currentUser.uid).set({
+          uid: currentUser.uid,
+          email: currentUser.email || null,
+          name: currentUser.displayName || '',
+          at: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+      } catch (e) { console.warn('Gagal lapor user baru:', e); }
+      toast('Akun baru terhubung! Progres lokal disimpan. Selamat datang 🌸');
     }
   } catch (e) {
     console.error('Cloud load error', e);

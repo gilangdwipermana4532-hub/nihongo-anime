@@ -9,7 +9,25 @@ const HIRAGANA = [
   ["ま","ma","まど (mado) = jendela"],["み","mi","みず (mizu) = air"],["む","mu","むし (mushi) = serangga"],["め","me","め (me) = mata"],["も","mo","もり (mori) = hutan"],
   ["や","ya","やま (yama) = gunung"],["ゆ","yu","ゆき (yuki) = salju"],["よ","yo","よる (yoru) = malam"],
   ["ら","ra","らいねん (rainen) = tahun depan"],["り","ri","りんご (ringo) = apel"],["る","ru","るす (rusu) = tidak di rumah"],["れ","re","れきし (rekishi) = sejarah"],["ろ","ro","ろく (roku) = enam"],
-  ["わ","wa","わたし (watashi) = saya"],["を","wo","(partikel objek)"],["ん","n","ほん (hon) = buku"]
+  ["わ","wa","わたし (watashi) = saya"],["を","wo","(partikel objek)"],["ん","n","ほん (hon) = buku"],
+  // Dakuon & Handakuon
+  ["が","ga","がくせい (gakusei) = mahasiswa"],["ぎ","gi","ぎんこう (ginkou) = bank"],["ぐ","gu","ぐんたい (guntai) = militer"],["げ","ge","げんき (genki) = sehat"],["ご","go","ごはん (gohan) = nasi"],
+  ["ざ","za","ざっし (zasshi) = majalah"],["じ","ji","じかん (jikan) = waktu"],["ず","zu","ずしょ (zusho) = buku"],["ぜ","ze","ぜんぶ (zenbu) = semuanya"],["ぞ","zo","ぞう (zou) = gajah"],
+  ["だ","da","だいがく (daigaku) = universitas"],["ぢ","ji","鼻ぢ (hanaji) = mimisan"],["づ","zu","つづく (tsuzuku) = berlanjut"],["で","de","でんわ (denwa) = telepon"],["ど","do","ドア (doa) = pintu"],
+  ["ば","ba","ばたけ (batake) = ladang"],["び","bi","びじゅつかん (bijutsukan) = museum seni"],["ぶ","bu","ぶたにく (butaniku) = daging babi"],["べ","be","べんきょう (benkyou) = belajar"],["ぼ","bo","ぼうし (boushi) = topi"],
+  ["ぱ","pa","ぱん (pan) = roti"],["ぴ","pi","ぴあノ (piano) = piano"],["ぷ","pu","ぷりん (purin) = puding"],["ぺ","pe","ぺこぺこ (pekopeko) = lapar"],["ぽ","ぽ","ぽすと (posuto) = kotak pos"],
+  // Yoon (Kombinasi)
+  ["きゃ","kya","きゃく (kyaku) = tamu"],["きゅ","kyu","きゅうしゅう (kyuushuu) = Kyushu"],["きょ","kyo","きょうと (kyouto) = Kyoto"],
+  ["しゃ","sha","しゃしん (shashin) = foto"],["しゅ","shu","しゅうまつ (shuumatsu) = akhir pekan"],["しょ","sho","しょくじ (shokuji) = makan"],
+  ["ちゃ","cha","おちゃ (ocha) = teh"],["ちゅ","chu","ちゅうがく (chuugaku) = SMP"],["ちょ","cho","ちょきん (chokin) = tabungan"],
+  ["にゃ","nya","にゃんこ (nyanko) = kucing"],["にゅ","nyu","にゅうがく (nyuugaku) = masuk sekolah"],["にょ","nyo","にょろにょろ (nyoronyoro) = melata"],
+  ["ひゃ","hya","ひゃく (hyaku) = seratus"],["ひゅ","hyu","ひゅーひゅー (hyuu hyuu) = angin berdesing"],["ひょ","hyo","ひょっとこ (hyottoko) = topeng tradisional"],
+  ["みゃ","mya","みやこ (miyako) = ibu kota"],["みゅ","myu","ミュージカル (myuujikaru) = musikal"],["みょ","myo","みょうじ (myouji) = nama keluarga"],
+  ["りゃ","rya","りゃくじ (ryakuji) = kanji disederhanakan"],["りゅ","ryu","りゅう (ryuu) = naga"],["りょ","ryo","りょこう (ryokou) = tamasya"],
+  ["ぎゃ","gya","ぎゃく (gyaku) = kebalikan"],["ぎゅ","gyu","ぎゅうにゅう (gyuunyuu) = susu sapi"],["ぎょ","gyo","ぎょぎょう (gyogyou) = perikanan"],
+  ["じゃ","ja","じゃま (jama) = gangguan"],["じゅ","ju","じゅぎょう (jugyou) = pelajaran"],["じょ","jo","じょうず (jouzu) = pandai"],
+  ["びゃ","bya","びゃくや (byakuya) = malam kutub"],["びゅ","byu","びゅーん (byuun) = melesat"],["びょ","byo","びょういん (byouin) = rumah sakit"],
+  ["ぴゃ","pya","ぴゃー (pyaa) = suara ciutan"],["ぴゅ","pyu","ぴゅー (pyuu) = tiupan angin"],["ぴょ","pyo","ぴょんぴょん (pyon pyon) = melompat-lompat"]
 ];
 
 const KATAKANA = [
@@ -450,5 +468,23 @@ const SENTENCE_GAME = [
   {words:["ねこ","が","すき","です"], answer:"ねこがすきです", meaning:"(Saya) suka kucing."},
   {words:["がっこう","に","いきます"], answer:"がっこうにいきます", meaning:"(Saya) pergi ke sekolah."},
   {words:["これ","は","ほん","です"], answer:"これはほんです", meaning:"Ini adalah buku."},
-  {words:["にほんご","を","べんきょう","します"], answer:"にほんごをべんきょうします", meaning:"(Saya) belajar bahasa Jepang."}
+  {words:["にほんご","を","べんきょう","します"], answer:"にほんごをべんきょうします", meaning:"(Saya) belajar bahasa Jepang."},
+  // Dakuon & Handakuon
+  ["ガ","ga","ガス (gasu) = gas"],["ギ","gi","ギター (gitaa) = gitar"],["グ","gu","グラス (gurasu) = gelas"],["ゲ","ge","ゲーム (geemu) = game"],["ゴ","go","ゴリラ (gorira) = gorila"],
+  ["ザ","za","ザル (zaru) = singkong"],["ジ","ji","ジャケット (jakketto) = jaket"],["ズ","zu","ズボン (zubon) = celana"],["ゼ","ze","ゼロ (zero) = nol"],["ゾ","zo","ゾーン (zoon) = zona"],
+  ["ダ","da","ダンス (dansu) = tarian"],["ヂ","ji","ヂーゼル (jiizeru) = diesel"],["ヅ","zu","ヅラ (zura) = wig"],["デ","de","デパート (depaa) = departemen store"],["ド","do","ドア (doa) = pintu"],
+  ["バ","ba","バッグ (baggu) = tas"],["ビ","bi","ビール (biiru) = bir"],["ブ","bu","ブラシ (burashi) = sikat"],["ベ","be","ベッド (beddo) = tempat tidur"],["ボ","bo","ボタン (botan) = kancing"],
+  ["パ","pa","パンツ (pantsu) = celana dalam"],["ピ","pi","ピンク (pinku) = merah muda"],["プ","pu","プール (puuru) = kolam renang"],["ペ","pe","ペン (pen) = pulpen"],["ポ","po","ポケット (poketto) = saku"],
+  // Yoon (Kombinasi)
+  ["キャ","kya","キャップ (kyappu) = topi pet"],["キュ","kyu","キューピッド (kyuupiddo) = cupid"],["キョ","kyo","ギョーザ (gyouza) = gyoza"],
+  ["シャ","sha","シャツ (shatsu) = kemeja"],["シュ","shu","シュークリーム (shuukuriimu) = kue sus"],["ショ","sho","ショップ (shoppu) = toko"],
+  ["チャ","cha","チャイナ (chaina) = china"],["チュ","chu","チューリップ (chuurippu) = tulip"],["チョ","cho","チョコレート (chokoreeto) = cokelat"],
+  ["ニャ","nya","ニャー (nyaa) = suara meow"],["ニュ","nyu","ニュース (nyuusu) = berita"],["ニョ","nyo","ニャンコ (nyanko) = kucing"],
+  ["ヒャ","hya","ヒャク (hyaku) = seratus"],["ヒュ","hyu","ヒューズ (hyuuzu) = sekering"],["ヒょ","hyo","ヒョウ (hyou) = salju yang padat"],
+  ["ミャ","mya","ミャンマー (myanmaa) = Myanmar"],["ミュ","myu","ミュージアム (myuujiamu) = museum"],["ミョ","myo","ミョウガ (myouga) = jahe jepang"],
+  ["リゃ","rya","リョウ (ryou) = sehat"],["リュ","ryu","リュック (ryukku) = tas ransel"],["リョ","ryo","リョーシка (ryoushika) = ..."],
+  ["ギャ","gya","ギャング (gyangu) = geng"],["ギュ","gyu","ギュッと (gyutto) = dengan erat"],["ギョ","gyo","ギョーザ (gyouza) = gyoza"],
+  ["ジャ","ja","ジャケット (jakketto) = jaket"],["ジュ","ju","ジュース (juusu) = jus"],["ジョ","jo","ジョーク (jooku) = lelucon"],
+  ["ビャ","bya","ヒャク (hyaku) = seratus"],["ビゅ","byu","ビュッフェ (byuffe) = prasmanan"],["ビョ","byo","ビョウ (byou) = detik"],
+  ["ピャ","pya","ピョンピョン (pyon pyon) = melompat"],["ピュ","pyu","ピュア (pyua) = murni"],["ピョ","pyo","ピョンピョン (pyon pyon) = melompat-lompat"]
 ];
