@@ -366,7 +366,19 @@ function setupKana() {
 
 // ===== VOCAB =====
 let currentVocabTopic = 'salam';
-const topicLabels = {salam:'Salam', angka:'Angka', hari:'Hari', keluarga:'Keluarga', sekolah:'Sekolah', makanan:'Makanan'};
+const topicLabels = {
+  salam: 'Salam',
+  angka: 'Angka',
+  hari: 'Hari',
+  keluarga: 'Keluarga',
+  sekolah: 'Sekolah',
+  makanan: 'Makanan',
+  warna: 'Warna',
+  hewancha: 'Hewan',
+  tempat: 'Tempat',
+  tubuh: 'Anggota Tubuh',
+  perasaan: 'Perasaan'
+};
 
 function vocabKey(topic, idx) { return `${topic}-${idx}`; }
 

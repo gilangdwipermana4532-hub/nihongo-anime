@@ -84,7 +84,62 @@ const VOCAB = {
     {jp:"さかな", romaji:"sakana", id:"Ikan", ex:"さかなをたべます。 (Makan ikan.)"},
     {jp:"パン", romaji:"pan", id:"Roti", ex:"あさパンをたべます。 (Pagi makan roti.)"},
     {jp:"ラーメン", romaji:"raamen", id:"Ramen", ex:"ラーメンがだいすきです。 (Sangat suka ramen.)"},
-    {jp:"おちゃ", romaji:"ocha", id:"Teh", ex:"おちゃをのみましょう。 (Ayo minum teh.)"}
+    {jp:"おちゃ", romaji:"ocha", id:"Teh", ex:"おちゃをのみましょう。 (Ayo minum teh.)"},
+    {jp:"みかん", romaji:"mikan", id:"Jeruk mandarin", ex:"みかんをたべます。 (Makan jeruk.)"},
+    {jp:"とうもろこし", romaji:"toumorokoshi", id:"Jagung", ex:"とうもろこしがおいしいです。 (Jagungnya enak.)"},
+    {jp:"にんじん", romaji:"ninjin", id:"Wortel", ex:"にんじんをよくります。 (Memotong wortel.)"},
+    {jp:"たまねぎ", romaji:"tamanegi", id:"Bawang bombai", ex:"たまねぎをきります。 (Memotong bawang.)"},
+    {jp:"みかん", romaji:"mikan", id:"Jeruk", ex:"みかんをたべます。 (Makan jeruk.)"}
+  ],
+  warna: [
+    {jp:"あか", romaji:"aka", id:"Merah", ex:"あかのへやがあります。 (Ada kamar merah.)"},
+    {jp:"あお", romaji:"ao", id:"Biru", ex:"あおがすきです。 (Suka warna biru.)"},
+    {jp:"きいろ", romaji:"kiiro", id:"Kuning", ex:"きいろのみずうみです。 (Danau kuning.)"},
+    {jp:"みどりの", romaji:"midori no", id:"Hijau", ex:"みどりのはながあります。 (Ada bunga hijau.)"},
+    {jp:"しろ", romaji:"shiro", id:"Putih", ex:"しろいぬがいます。 (Ada anjing putih.)"},
+    {jp:"くろ", romaji:"kuro", id:"Hitam", ex:"くろいねこです。 (Kucing hitam.)"},
+    {jp:"むらさき", romaji:"murasaki", id:"Ungu", ex:"むらさきのスカートをきましています。 (Memakai rok ungu.)"},
+    {jp:"ちずるど", romaji:"chizurudo", id:"Pink", ex:"ちずるどがすきです。 (Suka pink.)"}
+  ],
+  hewancha: [
+    {jp:"いぬ", romaji:"inu", id:"Anjing", ex:"いぬがいます。 (Ada anjing.)"},
+    {jp:"ねこ", romaji:"neko", id:"Kucing", ex:"ねこがかわいいです。 (Kucingnya imut.)"},
+    {jp:"とり", romaji:"tori", id:"Burung", ex:"とりがとんでいきます。 (Burung terbang.)"},
+    {jp:"さめ", romaji:"same", id:"Hiu", ex:"さめはふかいです。 (Hinya dalam.)"},
+    {jp:"うさぎ", romaji:"usagi", id:"Kelinci", ex:"うさぎははしります。 (Kelinci berlari.)"},
+    {jp:"きつね", romaji:"kitsune", id:"Rubah", ex:"きつねのえがおがかわいいです。 (Wajah rubahnya lucu.)"},
+    {jp:"りょうお", romaji:"ryouou", id:"Singa", ex:"りょうおはたけしいです。 (Singa itu gagah.)"},
+    {jp:"しろいぬ", romaji:"shiroinu", id:"Anjing putih", ex:"しろいぬがとまっています。 (Anjing putih menunggu.)"}
+  ],
+  tempat: [
+    {jp:"がっこう", romaji:"gakkou", id:"Sekolah", ex:"がっこうへいきます。 (Pergi ke sekolah.)"},
+    {jp:"うち", romaji:"uchi", id:"Rumah", ex:"うちでおきます。 (Tidur di rumah.)"},
+    {jp:"えき", romaji:"eki", id:"Stasiun", ex:"えきまでいきます。 (Pergi sampai stasiun.)"},
+    {jp:"スーパー", romaji:"suupaa", id:"Supermarket", ex:"スーパーへいきます。 (Pergi ke supermarket.)"},
+    {jp:"へや", romaji:"heya", id:"Kamar", ex:"へやをたいそうします。 (Berolahraga di kamar.)"},
+    {jp:"トイレ", romaji:"toire", id:"Toilet", ex:"トイレをさがします。 (Mencari toilet.)"},
+    {jp:"しつ", romaji:"shitsu", id:"Ruang/kelas", ex:"しつにいます。 (Ada di ruang kelas.)"},
+    {jp:"でんしゃ", romaji:"densha", id:"Kereta", ex:"でんしゃにのります。 (Naik kereta.)"}
+  ],
+  tubuh: [
+    {jp:"あたま", romaji:"atama", id:"Kepala", ex:"あたまがいたいです。 (Kepala sakit.)"},
+    {jp:"め", romaji:"me", id:"Mata", ex:"めがさけていません。 (Mata belum terbuka.)"},
+    {jp:"はな", romaji:"hana", id:"Hidung", ex:"はながおおきいです。 (Hidungnya besar.)"},
+    {jp:"くち", romaji:"kuchi", id:"Mulut", ex:"くちをへらします。 (Memecahkan mulut — contoh sederhana.)"},
+    {jp:"て", romaji:"te", id:"Tangan", ex:"てをあらいます。 (Mencuci tangan.)"},
+    {jp:"あし", romaji:"ashi", id:"Kaki", ex:"あしをくじいてしまいます。 (Kaki terkilir — contoh sederhana.)"},
+    {jp:"むね", romaji:"mune", id:"Dada", ex:"むねがいたいです。 (Dada sakit.)"},
+    {jp:"ほおか", romaji:"hoouka", id:"Telinga", ex:"ほおかをさわたります。 (Mengorek telinga — contoh sederhana.)"}
+  ],
+  perasaan: [
+    {jp:"たのしい", romaji:"tanshi", id:"Senang", ex:"えいががたのしいです。 (Filmnya seru.)"},
+    {jp:"かなしい", romaji:"kanashii", id:"Sedih", ex:"かなしいえほんです。 (Buku yang sedih.)"},
+    {jp:"おこる", romaji:"okoru", id:"Marah", ex:"おこらないでください。 (Jangan marah.)"},
+    {jp:"こわい", romaji:"kowai", id:"Takut", ex:"かぶとがこわいです。 (Keraknya menakutkan.)"},
+    {jp:"うれしい", romaji:"ureshii", id:"Gembira", ex:"プレゼントがうれしいです。 (Kado itu membuat gembira.)"},
+    {jp:"たいへん", romaji:"taihen", id:"Panas/lelah", ex:"たいへんだったです。 (Sangat berat.)"},
+    {jp:"やすむ", romaji:"yasumu", id:"Istirahat", ex:"やすみます。 (Istirahat.)"},
+    {jp:"きもち", romaji:"kimochi", id:"Perasaan", ex:"きもちがいいです。 (Perasaannya enak.)"}
   ]
 };
 
@@ -108,7 +163,70 @@ const KANJI = [
   {k:"中", meaning:"tengah / dalam", on:"チュウ", kun:"なか", stroke:4, words:"中 (なか) — dalam\n中学生 (ちゅうがくせい) — siswa SMP", speak:"なか"},
   {k:"本", meaning:"buku / asal", on:"ホン", kun:"もと", stroke:5, words:"本 (ほん) — buku\n日本 (にほん) — Jepang", speak:"ほん"},
   {k:"学", meaning:"belajar", on:"ガク", kun:"まな(ぶ)", stroke:8, words:"学生 (がくせい) — siswa\n学校 (がっこう) — sekolah", speak:"がくせい"},
-  {k:"生", meaning:"hidup / lahir", on:"セイ、ショウ", kun:"い(きる)、う(まれる)", stroke:5, words:"先生 (せんせい) — guru\n学生 (がくせい) — siswa", speak:"せんせい"}
+  {k:"生", meaning:"hidup / lahir", on:"セイ、ショウ", kun:"い(きる)、う(まれる)", stroke:5, words:"先生 (せんせい) — guru\n学生 (がくせい) — siswa", speak:"せんせい"},
+  {k:"耳", meaning:"telinga", on:"ジ", kun:"みみ", stroke:10, words:"耳 (みみ) — telinga\n耳をすます (みみをすます) — mendengarkan", speak:"みみ"},
+  {k:"手", meaning:"tangan", on:"シュ、テイ", kun:"て", stroke:4, words:"手 (て) — tangan\n手紙 (てがみ) — surat", speak:"て"},
+  {k:"足", meaning:"kaki / cukup", on:"ソク、ジュク", kun:"あし、たり(る)", stroke:7, words:"足 (あし) — kaki\n足す (たす) — menambah", speak:"あし"},
+  {k:"心", meaning:"hati / pikiran", on:"シン、シン", kun:"こころ", stroke:4, words:"心 (こころ) — hati\n中心 (ちゅうしん) — pusat", speak:"こころ"},
+  {k:"友", meaning:"teman", on:"ユウ", kun:"とも", stroke:4, words:"友達 (ともだち) — teman\n友人 (ゆうじん) — teman/kawan", speak:"ともだち"},
+  {k:"家", meaning:"rumah / keluarga", on:"カ、ケ", kun:"いえ、や", stroke:10, words:"家 (いえ) — rumah\n家族 (かぞく) — keluarga", speak:"いえ"},
+  {k:"食", meaning:"makan / makanan", on:"ショク", kun:"た(べる)、く(う)", stroke:9, words:"食 (しょく) — makan\n食べ物 (たべもの) — makanan", speak:"たべもの"},
+  {k:"飲", meaning:"minum", on:"イン", kun:"の(む)", stroke:12, words:"飲み物 (のみの) — minuman\n飲む (のむ) — minum", speak:"のむ"},
+  {k:"買", meaning:"membeli", on:"バイ", kun:"か(う)", stroke:18, words:"買う (かう) — membeli\n買い物 (かいもの) — belanja", speak:"かいもの"},
+  {k:"高", meaning:"tinggi / mahal", on:"コウ", kun:"た(かい)", stroke:10, words:"高い (たかい) — mahal/tinggi\n高 (たか) — tinggi", speak:"たかい"},
+  {k:"安", meaning:"murah / tenang", on:"アン", kun:"やす(い)", stroke:9, words:"安い (やすい) — murah\n安全 (あんぜん) — aman", speak:"やすい"},
+  {k:"新", meaning:"baru", on:"シン", kun:"あ(たり)", stroke:13, words:"新しい (あたらしい) — baru\n新聞 (しんぶん) — koran", speak:"あたらしい"},
+  {k:"古", meaning:"lama / kuno", on:"コ", kun:"ふる(い)", stroke:6, words:"古い (ふるい) — lama\n古文 (こぶん) — tulisan kuno", speak:"ふるい"},
+  {k:"快", meaning:"cepat / enak", on:"カイ", kun:"はや(い)", stroke:7, words:"早い (はやい) — cepat/awal\n快 (かい) — cepat/enak", speak:"はやい"},
+  {k:"遅", meaning:"terlambat / lambat", on:"チ", kun:"おそ(い)", stroke:12, words:"遅い (おそい) — lambat/terlambat\n遅刻 (ちこく) — terlambat", speak:"おそい"},
+  {k:"難", meaning:"sulit / sulit", on:"ナン", kun:"む(ずかしい)", stroke:19, words:"難しい (むずかしい) — sulit\n困難 (こんなん) — kesulitan", speak:"むずかしい"},
+  {k:"易", meaning:"mudah / ringan", on:"エキ", kun:"やす(い)", stroke:8, words:"安い (やすい) — murah\n容易 (ようい) — mudah", speak:"やすい"},
+  {k:"長", meaning:"panjang / lama", on:"チョウ", kun:"なが(い)", stroke:8, words:"長い (ながい) — panjang\n長い間 (ながあいだ) — lama sekali", speak:"ながい"},
+  {k:"短", meaning:"pendek", on:"タン", kun:"みじ(かい)", stroke:11, words:"短い (みじかい) — pendek\n短 (たん) — pendek", speak:"みじかい"},
+  {k:"広", meaning:"luas / lebar", on:"コウ", kun:"ひろ(い)", stroke:15, words:"広い (ひろい) — luas\n広場 (ひろば) — lapangan", speak:"ひろい"},
+  {k:"忙", meaning:"sibuk", on:"ボウ", kun:"いそ(がしい)", stroke:11, words:"忙しい (いそがしい) — sibuk\n繁忙 (はんぼう) — sibuk/ramai", speak:"いそがしい"},
+  {k:"病", meaning:"sakit / penyakit", on:"ビョウ", kun:"やまい", stroke:10, words:"病気 (びょうき) — penyakit\n病室 (びょうしつ) — ruang rawat", speak:"びょうき"},
+  {k:"医", meaning:"dokter / medis", on:"イ", kun:"い(れる)、い(す)", stroke:9, words:"医者 (いしゃ) — dokter\n医学 (いがく) — kedokteran", speak:"いしゃ"},
+  {k:"名", meaning:"nama / terkenal", on:"メイ、ミョウ", kun:"な", stroke:6, words:"名前 (なまえ) — nama\n有名 (ゆうめい) — terkenal", speak:"なまえ"},
+  {k:"色", meaning:"warna", on:"シク、シャク", kun:"いろ", stroke:9, words:"色 (いろ) — warna\n景色 (けしき) — pemandangan", speak:"いろ"},
+  {k:"味", meaning:"rasa / selera", on:"ミ", kun:"あじ", stroke:8, words:"味 (あじ) — rasa\n美味しい (おいしい) — enak", speak:"おいしい"},
+  {k:"形", meaning:"bentuk / bentuk", on:"ケイ", kun:"かたち", stroke:7, words:"形 (かたち) — bentuk\n形成 (けいせい) — pembentukan", speak:"かたち"},
+  {k:"空", meaning:"langit / kosong", on:"クウ", kun:"そら", stroke:8, words:"空 (そら) — langit\n空っぽ (からっぽ) — kosong", speak:"そら"},
+  {k:"時", meaning:"waktu / waktu", on:"ジ、ジ", kun:"とき", stroke:9, words:"時間 (じかん) — waktu\n時 (とき) — waktu", speak:"じかん"},
+  {k:"間", meaning:"antara / durasi", on:"カン", kun:"あいだ", stroke:6, words:"間 (あいだ) — antara\n中間 (ちゅうかん) — tengah", speak:"あいだ"},
+  {k:"朝", meaning:"pagi / pagi", on:"チョウ、アサ", kun:"あさ", stroke:12, words:"朝 (あさ) — pagi\n朝夕 (ちょうしゃく) — pagi dan sore", speak:"あさ"},
+  {k:"昼", meaning:"siang / tengah hari", on:"チュウ", kun:"ひる", stroke:8, words:"昼 (ひる) — siang\n昼間 (ひるま) — siang hari", speak:"ひる"},
+  {k:"夜", meaning:"malam / malam", on:"ヤ", kun:"よる", stroke:8, words:"夜 (よる) — malam\n昨夜 (さくや) — tadi malam", speak:"よる"},
+  {k:"春", meaning:"musim semi", on:"シュン", kun:"はる", stroke:9, words:"春 (はる) — musim semi\n新春 (しんしゅん) — musim semi yang baru", speak:"はる"},
+  {k:"夏", meaning:"musim panas", on:"カ、ゲ", kun:"なつ", stroke:10, words:"夏 (なつ) — musim panas\n夏休み (なつやすみ) — libur musim panas", speak:"なつ"},
+  {k:"秋", meaning:"musim gugur", on:"シュウ", kun:"あき", stroke:9, words:"秋 (あき) — musim gugur\n秋 (あき) — musim gugur", speak:"あき"},
+  {k:"冬", meaning:"musim dingin", on:"トウ", kun:"ふゆ", stroke:5, words:"冬 (ふゆ) — musim dingin\n冬休み (ふゆやすみ) — libur musim dingin", speak:"ふゆ"},
+  {k:"東", meaning:"timur / timur", on:"トウ", kun:"ひがし", stroke:8, words:"東 (ひがし) — timur\n東京 (とうきょう) — Tokyo", speak:"ひがし"},
+  {k:"南", meaning:"selatan / selatan", on:"ナン", kun:"みなみ", stroke:9, words:"南 (みなみ) — selatan\n南極 (なんきょく) — kutub selatan", speak:"みなみ"},
+  {k:"西", meaning:"barat / barat", on:"sei、に", kun:"にし", stroke:6, words:"西 (にし) — barat\n西 (にし) — barat", speak:"にし"},
+  {k:"北", meaning:"utara / utara", on:"ホク", kun:"きた", stroke:5, words:"北 (きた) — utara\n北極 (ほっきょく) — kutub utara", speak:"きた"},
+  {k:"車", meaning:"mobil / kereta", on:"シャ", kun:"くるま", stroke:7, words:"車 (くるま) — mobil\n自動車 (じどうしゃ) — mobil", speak:"くるま"},
+  {k:"道", meaning:"jalan / jalan", on:"ドウ", kun:"みち", stroke:9, words:"道 (みち) — jalan\n道路 (どうろ) — jalan", speak:"みち"},
+  {k:"駅", meaning:"stasiun / stasiun", on:"エキ", kun:"えき", stroke:9, words:"駅 (えき) — stasiun\n駅へ (えきへ) — ke stasiun", speak:"えき"},
+  {k:"犬", meaning:"anjing / anjing", on:"ケン", kun:"いぬ", stroke:4, words:"犬 (いぬ) — anjing\n犬 (いぬ) — anjing", speak:"いぬ"},
+  {k:"猫", meaning:"kucing / kucing", on:"ネコ", kun:"ねこ", stroke:9, words:"猫 (ねこ) — kucing\n猫 (ねこ) — kucing", speak:"ねこ"},
+  {k:"鳥", meaning:"burung / burung", on:"チョウ", kun:"とり", stroke:11, words:"鳥 (とり) — burung\n鳥 (とり) — burung", speak:"とり"},
+  {k:"石", meaning:"batu / batu", on:"セキ", kun:"いし", stroke:5, words:"石 (いし) — batu\n石 (いし) — batu", speak:"いし"},
+  {k:"話", meaning:"cerita / bicara", on:"ワ、ゴ", kun:"はなし、はな(す)", stroke:13, words:"話す (はなす) — bicara\n話題 (だいはだ) — topik", speak:"はなす"},
+  {k:"文", meaning:"bahasa / tulisan", on:"ブン", kun:"ぶん", stroke:4, words:"文 (ぶん) — kalimat\n文章 (ぶんしょう) — tulisan", speak:"ぶん"},
+  {k:"愛", meaning:"cinta / kasih", on:"アイ", kun:"あ(い)", stroke:10, words:"愛 (あい) — cinta\n愛犬 (あいけん) — anjing kesayangan", speak:"あい"},
+  {k:"幸", meaning:"bahagia / fortuna", on:"コウ", kun:"さいわい", stroke:11, words:"幸せ (しあわせ) — bahagia\n不幸 (ふこう) — naas", speak:"しあわせ"},
+  {k:"強", meaning:"kuat / kuat", on:"キョウ", kun:"つよ(い)", stroke:12, words:"強い (つよい) — kuat\n強 (きょう) — kuat", speak:"つよい"},
+  {k:"弱", meaning:"lemah / lemah", on:"ジャク", kun:"よわ(い)", stroke:10, words:"弱い (よわい) — lemah\n弱 (じゃく) — lemah", speak:"よわい"},
+  {k:"力", meaning:"kekuatan / tenaga", on:"リク", kun:"ちから", stroke:2, words:"力 (ちから) — kekuatan\n力 (りょく) — kekuatan", speak:"ちから"},
+  {k:"気", meaning:"semangat / cuaca", on:"キ", kun:"け", stroke:6, words:"天気 (てんき) — cuaca\n気持ち (きもち) — perasaan", speak:"きもち"},
+  {k:"息", meaning:"napas / embusan", on:"ソク", kun:"いき", stroke:7, words:"息 (いき) — napas\n呼吸 (こきゅう) — pernapasan", speak:"いき"},
+  {k:"円", meaning:"yen / lingkaran", on:"エン", kun:"まる", stroke:4, words:"円 (えん) — yen\n円 (まる) — lingkaran", speak:"えん"},
+  {k:"万", meaning:"sepuluh ribu", on:"マン", kun:"よろ", stroke:3, words:"万 (まん) — sepuluh ribu\n万一 (まんいち) — kalau-kalau", speak:"まん"},
+  {k:"点", meaning:"titik / poin", on:"テン", kun:"てん", stroke:9, words:"点 (てん) — titik\n時間 (じかん) — waktu", speak:"てん"},
+  {k:"分", meaning:"menit / bagian", on:"ブン", kun:"ふ(ん)", stroke:4, words:"分 (ふん) — menit\n部分 (ぶぶん) — bagian", speak:"ふん"},
+  {k:"先", meaning:"depan / terdahulu", on:"セン", kun:"さき", stroke:6, words:"先 (さき) — depan\n先生 (せんせい) — guru", speak:"さき"},
+  {k:"後", meaning:"belakang / kemudian", on:"ゴ、コウ", kun:"あと", stroke:6, words:"後 (あと) — belakang\n午後 (ごご) — sore", speak:"あと"}
 ];
 
 const GRAMMAR = [
@@ -158,6 +276,118 @@ const GRAMMAR = [
     examples:[
       {jp:"わたしはがくせいです。", romaji:"Watashi wa gakusei desu.", id:"Saya adalah siswa."},
       {jp:"まいにちべんきょうします。", romaji:"Mainichi benkyou shimasu.", id:"Setiap hari (saya) belajar."}
+    ]
+  },
+  {
+    title:"Bentuk negatif ません (masen)",
+    explain:"Ganti kata kerja ます dengan ません untuk menyatakan tidak melakukan sesuatu.",
+    examples:[
+      {jp:"みずをのみません。", romaji:"Mizu o nomimasen.", id:"(Saya) tidak minum air."},
+      {jp:"がっこうにいきません。", romaji:"Gakkou ni ikimasen.", id:"(Saya) tidak pergi ke sekolah."}
+    ]
+  },
+  {
+    title:"Bentuk lampau ました / ませんでした",
+    explain:"Ganti ます menjadi ました (telah). Ganti ません menjadi ませんでした (tidak).",
+    examples:[
+      {jp:"きのうえいがをみました。", romaji:"Kinou eiga o mimashita.", id:"Kemarin (saya) nonton film."},
+      {jp:"さくしゅうえきでんしゃにのりませんでした。", romaji:"Sakujuu eki densha ni norimasen deshita.", id:"Minggu lalu (saya) tidak naik kereta."}
+    ]
+  },
+  {
+    title:"Bentuk たい — ingin melakukan",
+    explain:"Kata kerja dasar + たい desu untuk menyatakan ingin melakukan sesuatu.",
+    examples:[
+      {jp:"えいがをみたいです。", romaji:"Eiga o mitai desu.", id:"(Saya) ingin nonton film."},
+      {jp:"にほんごをべんきょうしたいです。", romaji:"Nihongo o benkyou shitai desu.", id:"(Saya) ingin belajar bahasa Jepang."}
+    ]
+  },
+  {
+    title:"Bentuk ず — belum / tidak (formal)",
+    explain:"Kata kerja dasar + ず untuk menyatakan belum atau tidak (lebih formal).",
+    examples:[
+      {jp:"ほんよまず。", romaji:"Hon o yomazu.", id:"Belum membaca buku."},
+      {jp:"いきませんで。", romaji:"Ikimasen de.", id:"Tidak pergi."}
+    ]
+  },
+  {
+    title:"Bentuk て — sedang melakukan / dan",
+    explain:"Kata kerja + て menyatakan sedang melakukan atau hubungan dan.",
+    examples:[
+      {jp:"いまべんきょうしています。", romaji:"Ima benkyou shite imasu.", id:"Sekarang (saya) sedang belajar."},
+      {jp:"ほんをよんで、みずをのみます。", romaji:"Hon o yonde, mizu o nomimasu.", id:"Membaca buku, lalu minum air."}
+    ]
+  },
+  {
+    title:"Bentuk ている — keadaan / kebiasaan",
+    explain:"Kata kerja + ている menyatakan keadaan atau kebiasaan.",
+    examples:[
+      {jp:"いま、ねています。", romaji:"Ima, nete imasu.", id:"Sekarang (saya) sedang tidur."},
+      {jp:"まいにち、さかします。", romaji:"Mainichi, sakimasu.", id:"Setiap hari (saya) menabur."}
+    ]
+  },
+  {
+    title:"Bentuk たら — setelah / jika",
+    explain:"Kata kerja + たら menyatakan setelah atau jika.",
+    examples:[
+      {jp:"たべたら、もうです。", romaji:"Tabetara, mou desu.", id:"Setelah makan, sudah selesai."},
+      {jp:"あめがふるたら、いきません。", romaji:"Ame ga futara, ikimasen.", id:"Jika hujan turun, tidak pergi."}
+    ]
+  },
+  {
+    title:"Bentuk る — bisa / mampu",
+    explain:"Kata kerja + る menyatakan bisa atau mampu.",
+    examples:[
+      {jp:"にほんごを話せます。", romaji:"Nihongo o hanasemasu.", id:"(Saya) bisa bicara bahasa Jepang."},
+      {jp:"えきまではいけます。", romaji:"Eki made ikeyasu.", id:"(Saya) bisa sampai stasiun."}
+    ]
+  },
+  {
+    title:"Bentuk される / られる — di- / oleh",
+    explain:"Kata kerja + される menyatakan di- atau oleh.",
+    examples:[
+      {jp:"えいがをみられる。", romaji:"Eiga o mirareru.", id:"Film dapat ditonton."},
+      {jp:"かさをさす。", romaji:"Kasa o susu.", id:"Memasang payung."}
+    ]
+  },
+  {
+    title:"Bentuk も — juga",
+    explain:"も berarti 'juga' untuk subjek atau objek.",
+    examples:[
+      {jp:"わたしもがくせいです。", romaji:"Watashi mo gakusei desu.", id:"Saya juga siswa."},
+      {jp:"みずもをのみます。", romaji:"Mizu mo o nomimasu.", id:"Juga minum air."}
+    ]
+  },
+  {
+    title:"Bentuk も — juga (untuk kata kerja)",
+    explain:"も bisa dipakai untuk kata kerja yang juga dilakukan.",
+    examples:[
+      {jp:"べんきょうもします。", romaji:"Benkyou mo shimasu.", id:"(Saya) juga belajar."},
+      {jp:"あそびもします。", romaji:"Asobi mo shimasu.", id:"(Saya) juga bermain."}
+    ]
+  },
+  {
+    title:"Bentuk も — juga (untuk kata benda)",
+    explain:"も bisa dipakai untuk kata benda yang juga ada atau juga dilakukan.",
+    examples:[
+      {jp:"ほんもがあります。", romaji:"Hon mo ga arimasu.", id:"Juga ada buku."},
+      {jp:"えきもあります。", romaji:"Eki mo arimasu.", id:"Juga ada stasiun."}
+    ]
+  },
+  {
+    title:"Bentuk も — juga (untuk kata sifat)",
+    explain:"も bisa dipakai untuk kata sifat yang juga berlaku.",
+    examples:[
+      {jp:"たかいもです。", romaji:"Takai mo desu.", id:"Juga mahal."},
+      {jp:"やすいもです。", romaji:"Yasui mo desu.", id:"Juga murah."}
+    ]
+  },
+  {
+    title:"Bentuk も — juga (untuk pertanyaan)",
+    explain:"も bisa dipakai untuk pertanyaan yang juga.",
+    examples:[
+      {jp:"えきもありません。", romaji:"Eki mo arimasen.", id:"Tidak ada stasiun juga."},
+      {jp:"ほんもありません。", romaji:"Hon mo arimasen.", id:"Tidak ada buku juga."}
     ]
   }
 ];
