@@ -104,49 +104,33 @@ function shuffle(arr) {
   for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
   return a;
 }
-const RENAKO_FRONT = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maskot Renako">
+const RENAKO_FRONT = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maskot chibi Renako">
   <!-- back hair -->
-  <ellipse cx="60" cy="66" rx="43" ry="45" fill="#f6a8c5" stroke="#d4528d" stroke-width="3"/>
-  <!-- twin tails -->
-  <path d="M17 58 C4 70 4 96 20 110 C25 94 22 78 32 64 Z" fill="#f9bcd3" stroke="#d4528d" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M103 58 C116 70 116 96 100 110 C95 94 98 78 88 64 Z" fill="#f9bcd3" stroke="#d4528d" stroke-width="3" stroke-linejoin="round"/>
-  <!-- top hair -->
-  <path d="M28 46 C36 18 84 18 92 46 C84 28 36 28 28 46 Z" fill="#f9bcd3" stroke="#d4528d" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 18 C31 18 15 40 17 65 C18 82 25 95 35 102 C32 89 30 76 35 65 C50 75 70 75 85 65 C90 76 88 89 85 102 C95 95 102 82 103 65 C105 40 89 18 60 18 Z" fill="#f6a8c5" stroke="#d4528d" stroke-width="3" stroke-linejoin="round"/>
   <!-- face -->
-  <circle cx="60" cy="72" r="29" fill="#fff2e7" stroke="#eeb9a4" stroke-width="2"/>
-  <!-- bangs -->
-  <path d="M31 58 Q60 24 89 58 Q78 38 60 38 Q42 38 31 58 Z" fill="#f9bcd3" stroke="#d4528d" stroke-width="3" stroke-linejoin="round"/>
-  <!-- side locks -->
-  <path d="M30 54 C24 72 28 92 38 104 C33 88 38 72 45 60 Z" fill="#f9bcd3" stroke="#d4528d" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M90 54 C96 72 92 92 82 104 C87 88 82 72 75 60 Z" fill="#f9bcd3" stroke="#d4528d" stroke-width="3" stroke-linejoin="round"/>
-  <!-- hair highlights -->
-  <path d="M42 38 Q54 30 66 35" fill="none" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/>
-  <path d="M36 72 C34 82 36 92 40 98" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
-  <path d="M84 72 C86 82 84 92 80 98" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
-  <!-- ribbon -->
-  <path d="M42 30 L32 20 L42 24 L38 14 L48 24 L54 18 L46 30 Z" fill="#ff5f9e" stroke="#d4528d" stroke-width="2" stroke-linejoin="round"/>
-  <circle cx="44" cy="26" r="4" fill="#ffd0e3" stroke="#d4528d" stroke-width="2"/>
-  <!-- eyes -->
-  <ellipse cx="46" cy="73" rx="7.5" ry="10.5" fill="#35253a"/>
-  <ellipse cx="46" cy="74" rx="5.2" ry="7.5" fill="#ff77ad"/>
-  <circle cx="43" cy="70" r="2.4" fill="#fff"/>
-  <circle cx="49" cy="77" r="1.4" fill="#fff" opacity=".8"/>
-  <path d="M38 63 Q46 59 54 63" fill="none" stroke="#35253a" stroke-width="2.5" stroke-linecap="round"/>
-  <ellipse cx="74" cy="73" rx="7.5" ry="10.5" fill="#35253a"/>
-  <ellipse cx="74" cy="74" rx="5.2" ry="7.5" fill="#ff77ad"/>
-  <circle cx="71" cy="70" r="2.4" fill="#fff"/>
-  <circle cx="77" cy="77" r="1.4" fill="#fff" opacity=".8"/>
-  <path d="M66 63 Q74 59 82 63" fill="none" stroke="#35253a" stroke-width="2.5" stroke-linecap="round"/>
-  <!-- cheeks -->
-  <ellipse cx="38" cy="84" rx="6" ry="3.5" fill="#ff9fbc" opacity=".55"/>
-  <ellipse cx="82" cy="84" rx="6" ry="3.5" fill="#ff9fbc" opacity=".55"/>
-  <!-- mouth -->
-  <path d="M55 88 Q60 94 65 88" fill="none" stroke="#c9587f" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="60" cy="68" r="28" fill="#fff3e7" stroke="#e8b7a0" stroke-width="2"/>
+  <!-- front hair -->
+  <path d="M32 60 C34 36 86 36 88 60 C80 48 72 52 64 50 C68 42 63 36 60 40 C57 36 52 42 56 50 C48 52 40 48 32 60 Z" fill="#ffb3cf" stroke="#d4528d" stroke-width="3" stroke-linejoin="round"/>
   <!-- ahoge -->
-  <path d="M60 20 C62 10 72 8 74 14 C68 14 64 18 63 23" fill="none" stroke="#f9bcd3" stroke-width="5" stroke-linecap="round"/>
-  <path d="M60 20 C62 10 72 8 74 14 C68 14 64 18 63 23" fill="none" stroke="#d4528d" stroke-width="1.5"/>
+  <path d="M60 24 C62 14 72 12 74 18 C68 18 64 21 63 25" fill="#ffb3cf" stroke="#d4528d" stroke-width="2" stroke-linecap="round"/>
+  <!-- hairpins -->
+  <rect x="21" y="55" width="15" height="6" rx="3" fill="#2b2131" transform="rotate(-14 28 58)"/>
+  <rect x="84" y="55" width="15" height="6" rx="3" fill="#2b2131" transform="rotate(14 91 58)"/>
+  <!-- eyes -->
+  <circle cx="47" cy="70" r="7" fill="#3a2a3a"/>
+  <circle cx="73" cy="70" r="7" fill="#3a2a3a"/>
+  <circle cx="45" cy="68" r="2.8" fill="#fff"/>
+  <circle cx="71" cy="68" r="2.8" fill="#fff"/>
+  <path d="M41 60 Q47 58 53 60" fill="none" stroke="#3a2a3a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M67 60 Q73 58 79 60" fill="none" stroke="#3a2a3a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- cheeks -->
+  <ellipse cx="38" cy="80" rx="5.5" ry="3" fill="#ff9fbc" opacity="0.65"/>
+  <ellipse cx="82" cy="80" rx="5.5" ry="3" fill="#ff9fbc" opacity="0.65"/>
+  <!-- mouth -->
+  <path d="M55 83 Q60 89 65 83" fill="none" stroke="#c9587f" stroke-width="3" stroke-linecap="round"/>
   <!-- sparkle -->
-  <text x="88" y="34" font-size="14" fill="#ffd94d">✨</text>
+  <path d="M32 34 L34 39 L39 41 L34 43 L32 48 L30 43 L25 41 L30 39 Z" fill="#ffd94d"/>
+  <path d="M84 30 L85.5 33 L88.5 34.5 L85.5 36 L84 39 L82.5 36 L79.5 34.5 L82.5 33 Z" fill="#ffd94d"/>
 </svg>`;
 const RENAKO_BACK = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
   <circle cx="60" cy="65" r="45" fill="#eef2ff" stroke="#6a55c8" stroke-width="3"/>
