@@ -1,18 +1,17 @@
 /**
- * Isi config ini dari Firebase Console:
- * Project settings -> General -> Your apps (Web) -> SDK setup and configuration
- *
- * Ini BUKAN password/secret server. Config web Firebase memang dipakai di frontend.
+ * Firebase web config — dari Firebase Console project langz-project-ecbf5.
+ * Config frontend ini memang dipakai di browser (bukan password/secret server).
  * Keamanan data diatur lewat Firebase Auth + Firestore Rules.
  */
 window.FIREBASE_CONFIG = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "PASTE_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyABOEOyv2bL0S_2zLEdL8dMAuEW-2nDyDE",
+  authDomain: "langz-project-ecbf5.firebaseapp.com",
+  projectId: "langz-project-ecbf5",
+  storageBucket: "langz-project-ecbf5.firebasestorage.app",
+  messagingSenderId: "267689323506",
+  appId: "1:267689323506:web:db9a4188f8db465741196b",
+  measurementId: "G-97M29RN00M"
 };
 
-// Set true setelah config diisi
-window.FIREBASE_ENABLED = false;
+// Aktifkan login Google + sinkron progres
+window.FIREBASE_ENABLED = true;
