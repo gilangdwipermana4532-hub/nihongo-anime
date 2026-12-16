@@ -104,22 +104,49 @@ function shuffle(arr) {
   for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
   return a;
 }
-const RENAKO_FRONT = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="60" cy="65" r="45" fill="#ffe4ee" stroke="#e85d96" stroke-width="3"/>
-  <path d="M20 50 C 5 30, 5 70, 15 85" fill="none" stroke="#2b2131" stroke-width="8" stroke-linecap="round"/>
-  <path d="M100 50 C 115 30, 115 70, 105 85" fill="none" stroke="#2b2131" stroke-width="8" stroke-linecap="round"/>
-  <path d="M25 50 Q 60 20 95 50 Q 90 35 60 30 Q 30 35 25 50 Z" fill="#2b2131"/>
-  <ellipse cx="45" cy="62" rx="6" ry="8" fill="#e85d96"/>
-  <ellipse cx="75" cy="62" rx="6" ry="8" fill="#e85d96"/>
-  <circle cx="43" cy="59" r="2" fill="#fff"/>
-  <circle cx="73" cy="59" r="2" fill="#fff"/>
-  <ellipse cx="37" cy="72" rx="5" ry="3" fill="#ff9ebb" opacity="0.8"/>
-  <ellipse cx="83" cy="72" rx="5" ry="3" fill="#ff9ebb" opacity="0.8"/>
-  <path d="M54 74 Q 60 80 66 74" fill="none" stroke="#2b2131" stroke-width="3" stroke-linecap="round"/>
-  <polygon points="35,33 28,12 45,24" fill="#2b2131"/>
-  <polygon points="33,29 30,16 41,23" fill="#e85d96"/>
-  <polygon points="85,33 92,12 75,24" fill="#2b2131"/>
-  <polygon points="87,29 90,16 79,23" fill="#e85d96"/>
+const RENAKO_FRONT = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maskot Renako">
+  <!-- back hair -->
+  <ellipse cx="60" cy="66" rx="43" ry="45" fill="#f6a8c5" stroke="#d4528d" stroke-width="3"/>
+  <!-- twin tails -->
+  <path d="M17 58 C4 70 4 96 20 110 C25 94 22 78 32 64 Z" fill="#f9bcd3" stroke="#d4528d" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M103 58 C116 70 116 96 100 110 C95 94 98 78 88 64 Z" fill="#f9bcd3" stroke="#d4528d" stroke-width="3" stroke-linejoin="round"/>
+  <!-- top hair -->
+  <path d="M28 46 C36 18 84 18 92 46 C84 28 36 28 28 46 Z" fill="#f9bcd3" stroke="#d4528d" stroke-width="3" stroke-linejoin="round"/>
+  <!-- face -->
+  <circle cx="60" cy="72" r="29" fill="#fff2e7" stroke="#eeb9a4" stroke-width="2"/>
+  <!-- bangs -->
+  <path d="M31 58 Q60 24 89 58 Q78 38 60 38 Q42 38 31 58 Z" fill="#f9bcd3" stroke="#d4528d" stroke-width="3" stroke-linejoin="round"/>
+  <!-- side locks -->
+  <path d="M30 54 C24 72 28 92 38 104 C33 88 38 72 45 60 Z" fill="#f9bcd3" stroke="#d4528d" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M90 54 C96 72 92 92 82 104 C87 88 82 72 75 60 Z" fill="#f9bcd3" stroke="#d4528d" stroke-width="3" stroke-linejoin="round"/>
+  <!-- hair highlights -->
+  <path d="M42 38 Q54 30 66 35" fill="none" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/>
+  <path d="M36 72 C34 82 36 92 40 98" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M84 72 C86 82 84 92 80 98" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <!-- ribbon -->
+  <path d="M42 30 L32 20 L42 24 L38 14 L48 24 L54 18 L46 30 Z" fill="#ff5f9e" stroke="#d4528d" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="44" cy="26" r="4" fill="#ffd0e3" stroke="#d4528d" stroke-width="2"/>
+  <!-- eyes -->
+  <ellipse cx="46" cy="73" rx="7.5" ry="10.5" fill="#35253a"/>
+  <ellipse cx="46" cy="74" rx="5.2" ry="7.5" fill="#ff77ad"/>
+  <circle cx="43" cy="70" r="2.4" fill="#fff"/>
+  <circle cx="49" cy="77" r="1.4" fill="#fff" opacity=".8"/>
+  <path d="M38 63 Q46 59 54 63" fill="none" stroke="#35253a" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="74" cy="73" rx="7.5" ry="10.5" fill="#35253a"/>
+  <ellipse cx="74" cy="74" rx="5.2" ry="7.5" fill="#ff77ad"/>
+  <circle cx="71" cy="70" r="2.4" fill="#fff"/>
+  <circle cx="77" cy="77" r="1.4" fill="#fff" opacity=".8"/>
+  <path d="M66 63 Q74 59 82 63" fill="none" stroke="#35253a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- cheeks -->
+  <ellipse cx="38" cy="84" rx="6" ry="3.5" fill="#ff9fbc" opacity=".55"/>
+  <ellipse cx="82" cy="84" rx="6" ry="3.5" fill="#ff9fbc" opacity=".55"/>
+  <!-- mouth -->
+  <path d="M55 88 Q60 94 65 88" fill="none" stroke="#c9587f" stroke-width="3" stroke-linecap="round"/>
+  <!-- ahoge -->
+  <path d="M60 20 C62 10 72 8 74 14 C68 14 64 18 63 23" fill="none" stroke="#f9bcd3" stroke-width="5" stroke-linecap="round"/>
+  <path d="M60 20 C62 10 72 8 74 14 C68 14 64 18 63 23" fill="none" stroke="#d4528d" stroke-width="1.5"/>
+  <!-- sparkle -->
+  <text x="88" y="34" font-size="14" fill="#ffd94d">✨</text>
 </svg>`;
 const RENAKO_BACK = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
   <circle cx="60" cy="65" r="45" fill="#eef2ff" stroke="#6a55c8" stroke-width="3"/>
